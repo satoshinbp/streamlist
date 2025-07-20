@@ -1,0 +1,38 @@
+import camelcaseKeys from "camelcase-keys";
+
+const BASE_URL = process.env.REACT_APP_TMDB_BASE_URL;
+const ACCESS_TOKEN = process.env.REACT_APP_TMDB_ACCESS_TOKEN;
+
+type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
+
+async function request<T>(
+  method: HttpMethod,
+  endpoint: string,
+  body?: unknown
+): Promise<T> {
+  const res = await fetch(`${BASE_URL}${endpoint}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${ACCESS_TOKEN}`,
+      Accept: "application/json",
+      ...(body ? { "Content-Type": "application/json" } : {}),
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Request failed: ${res.status} ${res.statusText}`);
+  }
+
+  const data = await res.json();
+  return camelcaseKeys(data, { deep: true }) as Promise<T>;
+}
+
+export const api = {
+  get: <T>(endpoint: string) => request<T>("GET", endpoint),
+  post: <T>(endpoint: string, body: unknown) =>
+    request<T>("POST", endpoint, body),
+  put: <T>(endpoint: string, body: unknown) =>
+    request<T>("PUT", endpoint, body),
+  delete: <T>(endpoint: string) => request<T>("DELETE", endpoint),
+};
