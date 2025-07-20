@@ -1,4 +1,4 @@
-import { fetchTrendingMovies } from "@/api/tmdb";
+import { fetchTrendingMovies } from "@/api/tmdb/trending";
 import {
   Carousel,
   CarouselContent,
@@ -6,20 +6,30 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { MoviePoster } from "@/components/movie-poster";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import MoviePoster from "@/components/movie-poster";
+import { format } from "date-fns";
 
 export default async function TrendingMovies() {
   const movies = (await fetchTrendingMovies("day")).results;
 
   return (
-    <Carousel className="w-full max-w-6xl">
+    <Carousel className="w-full">
       <CarouselContent>
         {movies.map((movie) => (
           <CarouselItem
             key={movie.id}
             className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/6"
           >
-            <MoviePoster movie={movie} />
+            <Card className="pt-0 border-none shadow-none">
+              <CardContent className="p-0">
+                <MoviePoster movie={movie} />
+              </CardContent>
+              <CardFooter className="flex flex-col items-start gap-1 text-lg md:text-base lg:text-sm xl:text-xs px-2.5">
+                <p className="font-semibold">{movie.title}</p>
+                <p>{format(new Date(movie.releaseDate), "yyyy-MM-dd")}</p>
+              </CardFooter>
+            </Card>
           </CarouselItem>
         ))}
       </CarouselContent>
