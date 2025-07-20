@@ -23,7 +23,7 @@ export default async function TrendingMovies() {
           >
             <Card className="pt-0 border-none shadow-none">
               <CardContent className="p-0">
-                <MoviePoster movie={movie} />
+                <MoviePoster movie={movie} className="rounded-xl" />
               </CardContent>
               <CardFooter className="flex flex-col items-start gap-1 text-lg md:text-base lg:text-sm xl:text-xs px-2.5">
                 <p className="font-semibold">{movie.title}</p>

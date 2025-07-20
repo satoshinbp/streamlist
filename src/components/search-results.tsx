@@ -16,9 +16,9 @@ export default async function SearchResults({ query }: { query: string }) {
         {movies.length > 0
           ? movies.map((movie) => (
               <Card key={movie.id} className="p-0">
-                <CardContent className="p-0 flex">
-                  <MoviePoster movie={movie} className="h-full" />
-                  <div className="min-h-36 p-4 flex flex-col gap-2 justify-between">
+                <CardContent className="min-h-36 p-0 flex">
+                  <MoviePoster movie={movie} className="h-full rounded-l-xl" />
+                  <div className="p-4 flex flex-col gap-2 justify-between">
                     <div>
                       <p className="text-title">{movie.title}</p>
                       {movie.releaseDate && (
