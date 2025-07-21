@@ -1,27 +1,22 @@
-import { fetchTrendingMovies } from "@/api/tmdb/trending";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import MoviePoster from "@/components/movie-poster";
 import { format } from "date-fns";
 
-export default async function TrendingMovies() {
-  const movies = (await fetchTrendingMovies("day")).results;
-
+export default function MovieCarousel({ movies }: { movies: Movie[] }) {
   return (
-    <Carousel className="w-full">
+    <Carousel>
       <CarouselContent>
         {movies.map((movie) => (
           <CarouselItem
             key={movie.id}
             className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/6"
           >
-            <Card className="pt-0 border-none shadow-none">
+            <Card className="py-0 border-none shadow-none">
               <CardContent className="p-0">
                 <MoviePoster movie={movie} className="rounded-xl" />
               </CardContent>
@@ -33,8 +28,6 @@ export default async function TrendingMovies() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
     </Carousel>
   );
 }

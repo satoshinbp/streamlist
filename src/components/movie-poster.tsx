@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { ImageIcon } from "lucide-react";
 
 export default function MoviePoster({
   movie,
@@ -8,15 +9,25 @@ export default function MoviePoster({
   movie: Movie;
   className?: string;
 }) {
-  return (
+  return movie.posterPath ? (
     <div className={cn("relative aspect-2/3 overflow-clip", className)}>
       <Image
         aria-hidden
         src={`https://image.tmdb.org/t/p/w500/${movie.posterPath}`}
         alt={`Poster of ${movie.title}`}
         fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         className="object-cover"
       />
+    </div>
+  ) : (
+    <div
+      className={cn(
+        "relative aspect-2/3 flex items-center justify-center bg-gray-300",
+        className
+      )}
+    >
+      <ImageIcon />
     </div>
   );
 }

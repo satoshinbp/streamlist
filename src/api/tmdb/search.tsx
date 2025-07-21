@@ -24,10 +24,10 @@ export const searchPerson = async (params: {
   language?: string;
   page?: number;
 }): Promise<{
-  results: Movie[];
+  results: Person[];
   page: number;
   totalPages: number;
   totalResults: number;
 }> => {
-  return await api.get(`${route}/movie`, params);
+  return await api.get(`${route}/person`, params);
 };

@@ -121,6 +121,14 @@
   }
 }
 
+.container {
+  @apply max-w-6xl m-auto;
+}
+
+h1 {
+  @apply my-3 text-3xl font-bold text-gray-900;
+}
+
 .text-title {
   @apply text-lg font-semibold text-gray-700;
 }
