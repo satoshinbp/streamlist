@@ -51,7 +51,7 @@ export default async function SearchResults({ query }: { query: string }) {
             {people.length > 0
               ? people.map((person) => (
                   <div className="flex items-center gap-4" key={person.id}>
-                    <Profile person={person} className="h-12" />
+                    <Profile person={person} className="size-12" />
                     <div>
                       <p className="text-title">{person.name}</p>
                       <p>
