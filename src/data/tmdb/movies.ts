@@ -1,7 +1,9 @@
-import { api } from "@/data/tmdb/fetcher";
+import tmdb from "@/data/tmdb/fetcher";
 
-const route = "movie/";
+const BASE_PATH = "movie/";
 
-export const getMovie = async (movie_id: string): Promise<MovieDetail> => {
-  return await api.get(`${route}/${movie_id}`);
+const getDetails = async (movie_id: string): Promise<MovieDetail> => {
+  return await tmdb.get(`${BASE_PATH}/${movie_id}`);
 };
+
+export default { getDetails };

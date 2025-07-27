@@ -1,7 +1,9 @@
-import { api } from "@/data/tmdb/fetcher";
+import tmdb from "@/data/tmdb/fetcher";
 
-export const fetchTrendingMovies = async (
+const fetchMovies = async (
   timeWindow: "day" | "week"
 ): Promise<{
   results: Movie[];
-}> => await api.get(`trending/movie/${timeWindow}`);
+}> => await tmdb.get(`trending/movie/${timeWindow}`);
+
+export default { fetchMovies };

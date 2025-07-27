@@ -1,6 +1,4 @@
-import { getMovie } from "@/data/tmdb/movies";
-import SearchBox from "@/components/search-box";
-import SearchResults from "@/components/search-results";
+import tmdb from "@/data/tmdb";
 
 export default async function MoviePage({
   params,
@@ -8,7 +6,7 @@ export default async function MoviePage({
   params: Promise<{ movieId: string }>;
 }) {
   const { movieId } = await params;
-  const movie = await getMovie(movieId);
+  const movie = await tmdb.movies.getDetails(movieId);
 
   return (
     <div className="container">

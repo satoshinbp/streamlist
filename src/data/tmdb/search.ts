@@ -1,8 +1,8 @@
-import { api } from "@/data/tmdb/fetcher";
+import tmdb from "@/data/tmdb/fetcher";
 
-const route = "search/";
+const BASE_URL = "search/";
 
-export const searchMovie = async (params: {
+export const movie = async (params: {
   query: string;
   includeAdult?: boolean;
   language?: string;
@@ -15,10 +15,10 @@ export const searchMovie = async (params: {
   totalPages: number;
   totalResults: number;
 }> => {
-  return await api.get(`${route}/movie`, params);
+  return await tmdb.get(`${BASE_URL}/movie`, params);
 };
 
-export const searchPerson = async (params: {
+export const person = async (params: {
   query: string;
   includeAdult?: boolean;
   language?: string;
@@ -29,5 +29,10 @@ export const searchPerson = async (params: {
   totalPages: number;
   totalResults: number;
 }> => {
-  return await api.get(`${route}/person`, params);
+  return await tmdb.get(`${BASE_URL}/person`, params);
+};
+
+export default {
+  movie,
+  person,
 };

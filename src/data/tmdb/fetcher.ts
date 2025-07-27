@@ -39,7 +39,7 @@ function paramsToQuery(params: Record<string, unknown>): URLSearchParams {
   return q;
 }
 
-export const api = {
+export default {
   get: <T>(endpoint: string, params?: Record<string, unknown>) =>
     request<T>(
       "GET",

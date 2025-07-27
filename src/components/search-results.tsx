@@ -1,4 +1,4 @@
-import { searchMovie, searchPerson } from "@/data/tmdb/search";
+import tmdb from "@/data/tmdb";
 import { Card, CardContent } from "@/components/ui/card";
 import MoviePoster from "@/components/movie-poster";
 import { truncateText } from "@/lib/text";
@@ -7,10 +7,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Profile from "./profile";
 
 export default async function SearchResults({ query }: { query: string }) {
-  const { results: movies } = await searchMovie({
+  const { results: movies } = await tmdb.search.movie({
     query: typeof query === "string" ? query : "",
   });
-  const { results: people } = await searchPerson({
+  const { results: people } = await tmdb.search.person({
     query: typeof query === "string" ? query : "",
   });
 
