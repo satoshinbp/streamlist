@@ -1,8 +1,8 @@
 import camelcaseKeys from "camelcase-keys";
 import { camelToSnake } from "@/lib/text";
 
-const BASE_URL = process.env.REACT_APP_TMDB_BASE_URL;
-const ACCESS_TOKEN = process.env.REACT_APP_TMDB_ACCESS_TOKEN;
+const BASE_URL = process.env.TMDB_BASE_URL;
+const ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
 
 type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
 

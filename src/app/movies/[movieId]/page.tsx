@@ -1,4 +1,4 @@
-import { getMovie } from "@/api/tmdb/movies";
+import { getMovie } from "@/app/api/tmdb/movies";
 import SearchBox from "@/components/search-box";
 import SearchResults from "@/components/search-results";
 

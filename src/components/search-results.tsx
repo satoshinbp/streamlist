@@ -1,4 +1,4 @@
-import { searchMovie, searchPerson } from "@/api/tmdb/search";
+import { searchMovie, searchPerson } from "@/app/api/tmdb/search";
 import { Card, CardContent } from "@/components/ui/card";
 import MoviePoster from "@/components/movie-poster";
 import { truncateText } from "@/lib/text";
