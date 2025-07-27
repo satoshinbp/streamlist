@@ -15,6 +15,33 @@ type Movie = {
   voteCount: number;
 };
 
+type MovieDetail = Omit<Movie, "genreIds"> & {
+  belongsToCollection: string | null;
+  budget: number;
+  genres: { id: number; name: string }[];
+  homepage: string;
+  imdbId: string;
+  productionCompanies: {
+    id: number;
+    logoPath: string | null;
+    name: string;
+    originCountry: string;
+  }[];
+  productionCountries: {
+    iso31661: string;
+    name: string;
+  }[];
+  revenue: number;
+  runtime: number;
+  spokenLanguages: {
+    englishName: string;
+    iso6391: string;
+    name: string;
+  }[];
+  status: string;
+  tagline: string;
+};
+
 type Person = {
   adult: boolean;
   gender: number;
@@ -24,21 +51,7 @@ type Person = {
   originalName: string;
   popularity: number;
   profilePath: string;
-  knownFor: {
-    adult: boolean;
-    backdropPath: string;
-    id: number;
-    title: string;
-    originalLanguage: string;
-    originalTitle: string;
-    overview: string;
-    posterPath: string;
+  knownFor: (Movie & {
     mediaType: string;
-    genreIds: number[];
-    popularity: number;
-    releaseDate: string;
-    video: boolean;
-    voteAverage: number;
-    voteCount: number;
-  }[];
+  })[];
 };
