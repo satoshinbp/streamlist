@@ -1,4 +1,4 @@
-import { fetchTrendingMovies } from "@/app/api/tmdb/trending";
+import { fetchTrendingMovies } from "@/data/tmdb/trending";
 import MovieCarousel from "@/components/carousel/movie-carousel";
 
 export default async function TrendingMoviesToday() {

@@ -1,4 +1,4 @@
-import { api } from "@/lib/fetcher";
+import { api } from "@/data/tmdb/fetcher";
 
 export const fetchTrendingMovies = async (
   timeWindow: "day" | "week"
