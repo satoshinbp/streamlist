@@ -5,28 +5,28 @@ import path from "path";
 const EMAIL = process.env.LETTERBOXD_EMAIL!;
 const PASSWORD = process.env.LETTERBOXD_PASSWORD!;
 
+// This is not working as Letterboxd does not allow bot.
 async function exportLetterboxd() {
+  console.log("📥 Exporting Letterboxd data...");
+
   const browser = await chromium.launch();
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
 
-  await page.goto("https://letterboxd.com/sign-in/");
+  console.log("🔐 Signing in to Letterboxd...", EMAIL, PASSWORD);
+  await page.goto("https://letterboxd.com/settings/data/");
+  await page.fill("#field-username", EMAIL);
+  await page.fill("#field-password", PASSWORD);
+  await page.click("button[type='submit']");
+  await page.waitForSelector("a.export-data-link", { timeout: 10000 });
+  console.log("✅ Successfully signed in to Letterboxd.");
 
-  await page.fill("#signin-username", EMAIL);
-  await page.fill("#signin-password", PASSWORD);
-
-  await Promise.all([
-    page.waitForURL("https://letterboxd.com/*", {
-      waitUntil: "domcontentloaded",
-    }),
-    page.click("button[type='submit']"),
-  ]);
+  console.log("⬇️ Preparing to download your Letterboxd export...");
 
   await page.goto("https://letterboxd.com/settings/data/");
-
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.click("text=Export Your Data"),
+    page.click("text=Export your data"),
   ]);
 
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -35,6 +35,7 @@ async function exportLetterboxd() {
   await download.saveAs(downloadPath);
 
   console.log(`✅ Downloaded to: ${downloadPath}`);
+
   await browser.close();
 }
 
