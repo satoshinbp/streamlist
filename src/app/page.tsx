@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Home() {
   return (
-    <div className="container">
+    <>
       <h1>Trending</h1>
 
       <Tabs defaultValue="day">
@@ -19,6 +19,6 @@ export default function Home() {
           <TrendingMoviesThisWeek />
         </TabsContent>
       </Tabs>
-    </div>
+    </>
   );
 }

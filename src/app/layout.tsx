@@ -30,7 +30,7 @@ export default function RootLayout({
       >
         <main>
           <Nav />
-          {children}
+          <div className="max-w-6xl m-auto">{children}</div>
         </main>
         <footer></footer>
       </body>
