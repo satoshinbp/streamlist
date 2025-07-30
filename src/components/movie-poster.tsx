@@ -10,7 +10,9 @@ export default function MoviePoster({
   className?: string;
 }) {
   return movie.posterPath ? (
-    <div className={cn("relative aspect-2/3 overflow-clip", className)}>
+    <div
+      className={cn("relative aspect-2/3 overflow-clip shadow-md", className)}
+    >
       <Image
         aria-hidden
         src={`https://image.tmdb.org/t/p/w500/${movie.posterPath}`}

@@ -1,8 +1,8 @@
 import tmdb from "@/data/tmdb";
-import MovieCarousel from "@/components/movie-carousel";
+import MoviePosterTicker from "@/components/movie-poster-ticker";
 
 export default async function TrendingMoviesToday() {
   const movies = (await tmdb.trending.fetchMovies("day")).results;
 
-  return <MovieCarousel movies={movies} />;
+  return <MoviePosterTicker movies={movies} />;
 }
