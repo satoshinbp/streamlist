@@ -29,8 +29,12 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <main>
-          <Nav />
-          <div className="max-w-6xl m-auto">{children}</div>
+          <div className="bg-primary">
+            <div className="max-w-6xl m-auto px-8">
+              <Nav />
+            </div>
+          </div>
+          <div className="max-w-6xl m-auto px-8">{children}</div>
         </main>
         <footer></footer>
       </body>
