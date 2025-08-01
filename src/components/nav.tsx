@@ -1,8 +1,9 @@
 import Link from "next/link";
+import ThemeToggleSwitch from "@/components/theme-toggle-switch";
 
 export default function Nav() {
   return (
-    <nav>
+    <nav className="flex items-center justify-between h-16">
       <ul className="h-12 flex items-center gap-4 font-semibold">
         <li>
           <Link href="/">Home</Link>
@@ -11,6 +12,7 @@ export default function Nav() {
           <Link href="/search">Search</Link>
         </li>
       </ul>
+      <ThemeToggleSwitch />
     </nav>
   );
 }
