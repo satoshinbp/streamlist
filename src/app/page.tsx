@@ -1,7 +1,7 @@
 import TrendingMoviesThisWeek from "@/components/trending-movies-this-week";
 import TrendingMoviesToday from "@/components/trending-movies-today";
-import Watchlist from "@/components/watchlist";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Watchlist from "@/components/watchlist";
 
 export default function Home() {
   return (

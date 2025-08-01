@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useAnimationFrame } from "framer-motion";
 import { useState } from "react";
-import MoviePoster from "@/components/movie-poster";
 import Link from "next/link";
+import { motion, useAnimationFrame } from "framer-motion";
+import MoviePoster from "@/components/movie-poster";
 import { cn } from "@/lib/utils";
 
 export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
@@ -24,7 +24,7 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
       onMouseEnter={() => setTickerHovered(true)}
       onMouseLeave={() => setTickerHovered(false)}
     >
-      <motion.div className="flex gap-10 will-change-transform" style={{ x }}>
+      <motion.div className="flex gap-8" style={{ x }}>
         {[...movies, ...movies].map((movie, i) => {
           const hovered = hoveredPosterIndex === i;
 
@@ -40,7 +40,7 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
                   key={i}
                   movie={movie}
                   className={cn(
-                    "rounded-xl tracking-widest w-[200px]",
+                    "rounded-xl w-[200px]",
                     hovered && "opacity-30 blur-xs"
                   )}
                 />

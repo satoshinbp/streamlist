@@ -26,6 +26,7 @@ async function request<T>(
   }
 
   const data = await res.json();
+
   return camelcaseKeys(data, { deep: true }) as Promise<T>;
 }
 
@@ -36,6 +37,7 @@ function paramsToQuery(params: Record<string, unknown>): URLSearchParams {
       q.append(camelToSnake(key), String(value));
     }
   }
+
   return q;
 }
 

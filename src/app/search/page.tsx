@@ -1,9 +1,9 @@
 import SearchBox from "@/components/search-box";
 import SearchResults from "@/components/search-results";
 
-type Props = {
+interface Props {
   searchParams: Promise<{ query?: string }>;
-};
+}
 
 export default async function SearchPage(props: Props) {
   const searchParams = await props.searchParams;

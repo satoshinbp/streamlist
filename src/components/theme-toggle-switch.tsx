@@ -1,7 +1,7 @@
 "use client";
 
-import { Switch } from "@/components/ui/switch";
 import { MoonIcon } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 
 export default function ThemeToggleSwitch() {
   const toggleTheme = () => {

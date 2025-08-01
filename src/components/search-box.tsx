@@ -1,12 +1,12 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
+import { Input } from "@/components/ui/input";
 import { useDebounce } from "@/lib/hooks";
-import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 export default function SearchBox({
   initialValue = "",
@@ -21,6 +21,7 @@ export default function SearchBox({
 
   useEffect(() => {
     const query = debouncedSearch.trim();
+
     if (query) {
       router.push(`/search?query=${encodeURIComponent(query)}`);
     } else {

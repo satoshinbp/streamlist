@@ -1,4 +1,4 @@
-type Movie = {
+interface Movie {
   adult: boolean;
   backdropPath: string;
   genreIds: number[];
@@ -13,7 +13,7 @@ type Movie = {
   video: boolean;
   voteAverage: number;
   voteCount: number;
-};
+}
 
 type MovieDetail = Omit<Movie, "genreIds"> & {
   belongsToCollection: string | null;
@@ -42,7 +42,7 @@ type MovieDetail = Omit<Movie, "genreIds"> & {
   tagline: string;
 };
 
-type Person = {
+interface Person {
   adult: boolean;
   gender: number;
   id: number;
@@ -54,4 +54,4 @@ type Person = {
   knownFor: (Movie & {
     mediaType: string;
   })[];
-};
+}

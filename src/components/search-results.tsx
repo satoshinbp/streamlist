@@ -1,9 +1,9 @@
-import tmdb from "@/data/tmdb";
-import { Card, CardContent } from "@/components/ui/card";
 import MoviePoster from "@/components/movie-poster";
-import { truncateText } from "@/lib/text";
-import { formatDisplayDate } from "@/lib/date";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import tmdb from "@/data/tmdb";
+import { formatDisplayDate } from "@/lib/date";
+import { truncateText } from "@/lib/text";
 import Profile from "./profile";
 
 export default async function SearchResults({ query }: { query: string }) {

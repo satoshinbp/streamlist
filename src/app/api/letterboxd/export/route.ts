@@ -1,6 +1,6 @@
-import { chromium } from "playwright";
 import fs from "fs";
 import path from "path";
+import { chromium } from "playwright";
 
 const EMAIL = process.env.LETTERBOXD_EMAIL!;
 const PASSWORD = process.env.LETTERBOXD_PASSWORD!;
@@ -42,6 +42,7 @@ async function exportLetterboxd() {
 export async function POST() {
   try {
     const path = await exportLetterboxd();
+
     return Response.json({ status: "ok", path });
   } catch (err: any) {
     return Response.json(
