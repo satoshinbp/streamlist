@@ -42,7 +42,7 @@ export default function SearchBox({
         placeholder="Search for a movie, tv show, person...."
         className={cn(
           "rounded-none border-none border-b px-8 h-10",
-          "focus-visible:ring-0"
+          "focus-visible:ring-0",
         )}
       />
       <Button

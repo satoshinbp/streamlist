@@ -9,7 +9,7 @@ type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
 async function request<T>(
   method: HttpMethod,
   endpoint: string,
-  body?: unknown
+  body?: unknown,
 ): Promise<T> {
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     method,
@@ -45,7 +45,7 @@ export default {
   get: <T>(endpoint: string, params?: Record<string, unknown>) =>
     request<T>(
       "GET",
-      `${endpoint}${params ? `?${paramsToQuery(params)}` : ""}`
+      `${endpoint}${params ? `?${paramsToQuery(params)}` : ""}`,
     ),
   post: <T>(endpoint: string, body: unknown) =>
     request<T>("POST", endpoint, body),

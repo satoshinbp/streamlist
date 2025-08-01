@@ -47,7 +47,7 @@ export async function POST() {
   } catch (err: any) {
     return Response.json(
       { status: "error", message: err.message },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

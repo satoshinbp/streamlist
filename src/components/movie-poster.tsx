@@ -26,7 +26,7 @@ export default function MoviePoster({
     <div
       className={cn(
         "relative aspect-2/3 flex items-center justify-center bg-gray-300",
-        className
+        className,
       )}
     >
       <ImageIcon />

@@ -11,7 +11,7 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
   const [x, setX] = useState(0);
   const [tickerHovered, setTickerHovered] = useState(false);
   const [hoveredPosterIndex, setHoveredPosterIndex] = useState<number | null>(
-    null
+    null,
   );
 
   useAnimationFrame((_, delta) => {
@@ -41,7 +41,7 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
                   movie={movie}
                   className={cn(
                     "rounded-xl w-[200px]",
-                    hovered && "opacity-30 blur-xs"
+                    hovered && "opacity-30 blur-xs",
                   )}
                 />
                 {hoveredPosterIndex === i && (
