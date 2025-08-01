@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, useAnimationFrame } from "framer-motion";
-import MoviePoster from "@/components/movie-poster";
-import { cn } from "@/lib/utils";
+import MoviePoster from "@/components/movie-poster.tsx";
+import { cn } from "@/lib/utils.ts";
 
 export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
   const velocity = -100; // px per second

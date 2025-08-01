@@ -1,5 +1,5 @@
-import SearchBox from "@/components/search-box";
-import SearchResults from "@/components/search-results";
+import SearchBox from "@/components/search-box.tsx";
+import SearchResults from "@/components/search-results.tsx";
 
 interface Props {
   searchParams: Promise<{ query?: string }>;

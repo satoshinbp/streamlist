@@ -1,5 +1,5 @@
 import camelcaseKeys from "camelcase-keys";
-import { camelToSnake } from "@/lib/text";
+import { camelToSnake } from "@/lib/text.ts";
 
 const BASE_URL = process.env.TMDB_BASE_URL;
 const ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
@@ -9,7 +9,7 @@ type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
 async function request<T>(
   method: HttpMethod,
   endpoint: string,
-  body?: unknown,
+  body?: unknown
 ): Promise<T> {
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     method,
@@ -25,9 +25,7 @@ async function request<T>(
     throw new Error(`Request failed: ${res.status} ${res.statusText}`);
   }
 
-  const data = await res.json();
-
-  return camelcaseKeys(data, { deep: true }) as Promise<T>;
+  return camelcaseKeys(await res.json(), { deep: true }) as Promise<T>;
 }
 
 function paramsToQuery(params: Record<string, unknown>): URLSearchParams {
@@ -45,7 +43,7 @@ export default {
   get: <T>(endpoint: string, params?: Record<string, unknown>) =>
     request<T>(
       "GET",
-      `${endpoint}${params ? `?${paramsToQuery(params)}` : ""}`,
+      `${endpoint}${params ? `?${paramsToQuery(params)}` : ""}`
     ),
   post: <T>(endpoint: string, body: unknown) =>
     request<T>("POST", endpoint, body),

@@ -1,4 +1,4 @@
-import tmdb from "@/data/tmdb/fetcher";
+import tmdb from "@/data/tmdb/fetcher.ts";
 
 const fetchMovies = async (
   timeWindow: "day" | "week",

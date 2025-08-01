@@ -1,10 +1,15 @@
-import MoviePoster from "@/components/movie-poster";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import tmdb from "@/data/tmdb";
-import { formatDisplayDate } from "@/lib/date";
-import { truncateText } from "@/lib/text";
-import Profile from "./profile";
+import MoviePoster from "@/components/movie-poster.tsx";
+import Profile from "@/components/profile.tsx";
+import { Card, CardContent } from "@/components/ui/card.tsx";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs.tsx";
+import tmdb from "@/data/tmdb/index.ts";
+import { formatDisplayDate } from "@/lib/date.ts";
+import { truncateText } from "@/lib/text.ts";
 
 export default async function SearchResults({ query }: { query: string }) {
   const { results: movies } = await tmdb.search.movie({

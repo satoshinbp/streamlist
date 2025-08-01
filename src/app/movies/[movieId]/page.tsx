@@ -1,4 +1,4 @@
-import tmdb from "@/data/tmdb";
+import tmdb from "@/data/tmdb/index.ts";
 
 export default async function MoviePage({
   params,

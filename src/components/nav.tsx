@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ThemeToggleSwitch from "@/components/theme-toggle-switch";
+import ThemeToggleSwitch from "@/components/theme-toggle-switch.tsx";
 
 export default function Nav() {
   return (

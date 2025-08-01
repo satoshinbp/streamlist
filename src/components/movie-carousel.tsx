@@ -1,12 +1,12 @@
 import Link from "next/link";
 import * as motion from "motion/react-client";
-import MoviePoster from "@/components/movie-poster";
-import { Card, CardContent } from "@/components/ui/card";
+import MoviePoster from "@/components/movie-poster.tsx";
+import { Card, CardContent } from "@/components/ui/card.tsx";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-} from "@/components/ui/carousel";
+} from "@/components/ui/carousel.tsx";
 
 export default function MovieCarousel({ movies }: { movies: Movie[] }) {
   return (
