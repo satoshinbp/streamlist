@@ -5,7 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export default function Home() {
   return (
     <>
-      <h1 className="my-2">Trending</h1>
+      <h1>Trending</h1>
 
       <Tabs defaultValue="day">
         <TabsList>

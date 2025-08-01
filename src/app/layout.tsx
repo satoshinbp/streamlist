@@ -24,12 +24,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <main>
-          <div className="bg-primary">
+          <div className="bg-accent text-accent-foreground">
             <div className="max-w-6xl m-auto px-8">
               <Nav />
             </div>
