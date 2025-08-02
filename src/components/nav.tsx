@@ -11,6 +11,9 @@ export default function Nav() {
         <li>
           <Link href="/search">Search</Link>
         </li>
+        <li>
+          <Link href="/watchlist">Watchlist</Link>
+        </li>
       </ul>
       <ThemeToggleSwitch />
     </nav>
