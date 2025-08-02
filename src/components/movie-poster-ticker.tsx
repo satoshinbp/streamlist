@@ -8,7 +8,7 @@ import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
 export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
-  const velocity = -100; // px per second
+  const velocity = -50; // px per second
 
   const [x, setX] = useState(0);
   const [tickerHovered, setTickerHovered] = useState(false);
@@ -25,6 +25,7 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
     <div
       onMouseEnter={() => setTickerHovered(true)}
       onMouseLeave={() => setTickerHovered(false)}
+      className="overflow-hidden mask-x-from-90% mask-x-to-100%"
     >
       <motion.div className="flex gap-8" style={{ x }}>
         {[...movies, ...movies].map((movie, i) => {
