@@ -1,4 +1,5 @@
 import tmdb from "@/data/tmdb/fetcher.ts";
+import { Movie } from "@/data/tmdb/types.type.ts";
 
 const BASE_PATH = "account/11187415/";
 

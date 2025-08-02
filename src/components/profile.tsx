@@ -4,6 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar.tsx";
+import type { Person } from "@/data/tmdb/types.type.ts";
 
 export default function Profile({
   person,

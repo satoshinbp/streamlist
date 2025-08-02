@@ -9,7 +9,7 @@ type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
 async function request<T>(
   method: HttpMethod,
   endpoint: string,
-  body?: unknown
+  body?: unknown,
 ): Promise<T> {
   const res = await fetch(`${BASE_URL}${endpoint}`, {
     method,
@@ -32,7 +32,17 @@ function paramsToQuery(params: Record<string, unknown>): URLSearchParams {
   const q = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) {
-      q.append(camelToSnake(key), String(value));
+      if (
+        typeof value === "string" ||
+        typeof value === "number" ||
+        typeof value === "boolean"
+      ) {
+        q.append(camelToSnake(key), String(value));
+      } else {
+        throw new Error(
+          `Invalid query param for key "${key}": Only string, number, or boolean are allowed.`,
+        );
+      }
     }
   }
 
@@ -43,7 +53,7 @@ export default {
   get: <T>(endpoint: string, params?: Record<string, unknown>) =>
     request<T>(
       "GET",
-      `${endpoint}${params ? `?${paramsToQuery(params)}` : ""}`
+      `${endpoint}${params ? `?${paramsToQuery(params)}` : ""}`,
     ),
   post: <T>(endpoint: string, body: unknown) =>
     request<T>("POST", endpoint, body),

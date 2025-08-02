@@ -1,4 +1,4 @@
-interface Movie {
+export interface Movie {
   adult: boolean;
   backdropPath: string;
   genreIds: number[];
@@ -15,7 +15,7 @@ interface Movie {
   voteCount: number;
 }
 
-type MovieDetail = Omit<Movie, "genreIds"> & {
+export type MovieDetail = Omit<Movie, "genreIds"> & {
   belongsToCollection: string | null;
   budget: number;
   genres: { id: number; name: string }[];
@@ -42,7 +42,7 @@ type MovieDetail = Omit<Movie, "genreIds"> & {
   tagline: string;
 };
 
-interface Person {
+export interface Person {
   adult: boolean;
   gender: number;
   id: number;

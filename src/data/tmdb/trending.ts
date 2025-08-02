@@ -1,7 +1,8 @@
 import tmdb from "@/data/tmdb/fetcher.ts";
+import { Movie } from "@/data/tmdb/types.type";
 
 const fetchMovies = async (
-  timeWindow: "day" | "week",
+  timeWindow: "day" | "week"
 ): Promise<{
   results: Movie[];
 }> => await tmdb.get(`trending/movie/${timeWindow}`);

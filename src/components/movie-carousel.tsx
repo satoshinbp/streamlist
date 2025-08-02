@@ -7,6 +7,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel.tsx";
+import type { Movie } from "@/data/tmdb/types.type.ts";
 
 export default function MovieCarousel({ movies }: { movies: Movie[] }) {
   return (

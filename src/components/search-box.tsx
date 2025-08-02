@@ -27,7 +27,7 @@ export default function SearchBox({
     } else {
       router.push("/search");
     }
-  }, [debouncedSearch]);
+  }, [router, debouncedSearch]);
 
   return (
     <div className={cn("relative", className)}>

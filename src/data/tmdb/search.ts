@@ -1,4 +1,5 @@
 import tmdb from "@/data/tmdb/fetcher.ts";
+import type { Movie, Person } from "@/data/tmdb/types.type.ts";
 
 const BASE_URL = "search/";
 

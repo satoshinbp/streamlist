@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
+import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
 export default function MoviePoster({

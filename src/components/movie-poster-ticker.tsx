@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, useAnimationFrame } from "framer-motion";
 import MoviePoster from "@/components/movie-poster.tsx";
+import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
 export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
