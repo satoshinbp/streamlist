@@ -3,8 +3,8 @@ import ThemeToggleSwitch from "@/components/theme-toggle-switch.tsx";
 
 export default function Nav() {
   return (
-    <nav className="flex items-center justify-between h-16">
-      <ul className="h-12 flex items-center gap-4 font-semibold">
+    <nav className="flex items-center justify-between">
+      <ul className="flex items-center gap-4 font-semibold">
         <li>
           <Link href="/">Home</Link>
         </li>

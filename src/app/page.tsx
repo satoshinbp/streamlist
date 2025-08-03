@@ -9,7 +9,7 @@ import {
 
 export default function Home() {
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <h1>Trending</h1>
 
       <Tabs defaultValue="day">
@@ -24,6 +24,6 @@ export default function Home() {
           <TrendingMoviesThisWeek />
         </TabsContent>
       </Tabs>
-    </>
+    </div>
   );
 }

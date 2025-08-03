@@ -44,7 +44,10 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
                   key={i}
                   movie={movie}
                   width={200}
-                  className={cn("rounded-xl", hovered && "opacity-30 blur-xs")}
+                  className={cn(
+                    "rounded-xl border-2",
+                    hovered && "opacity-30 blur-xs",
+                  )}
                 />
                 {hoveredPosterIndex === i && (
                   <div className="absolute top-0 left-0 right-0 bottom-0 p-2 flex items-center justify-center text-center font-bold text-lg">

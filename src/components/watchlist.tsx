@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import MoviePoster from "@/components/movie-poster.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
@@ -11,7 +12,7 @@ export default function WatchList({ movies }: { movies: Movie[] }) {
   const [width, setWidth] = useState(7);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 my-2">
       <Slider
         value={[width]}
         min={1}
@@ -19,6 +20,8 @@ export default function WatchList({ movies }: { movies: Movie[] }) {
         onValueChange={([value]) => setWidth(value)}
         className="w-[20%]"
       />
+      <motion.div drag className="w-8 h-8 bg-primary"></motion.div>
+
       <div className={cn("grid", colNum(width), gap(width))}>
         {movies.map((movie) => {
           return (
@@ -26,7 +29,7 @@ export default function WatchList({ movies }: { movies: Movie[] }) {
               <MoviePoster
                 movie={movie}
                 width="100%"
-                className={rounded(width)}
+                className={cn("border-2", rounded(width))}
               />
             </Link>
           );

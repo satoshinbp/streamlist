@@ -6,16 +6,18 @@ import { cn } from "@/lib/utils.ts";
 export default function MoviePoster({
   movie,
   width,
+  height,
   className,
 }: {
   movie: Movie;
-  width: number | string;
+  width?: number | string;
+  height?: number | string;
   className?: string;
 }) {
   return (
     <div
-      style={{ width }}
-      className={cn("relative aspect-2/3 overflow-clip border-2", className)}
+      style={{ width, height }}
+      className={cn("relative aspect-2/3 overflow-clip", className)}
     >
       {movie.posterPath ? (
         <Image

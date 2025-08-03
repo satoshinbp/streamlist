@@ -1,6 +1,6 @@
 import MoviePoster from "@/components/movie-poster.tsx";
 import Profile from "@/components/profile.tsx";
-import { Card, CardContent } from "@/components/ui/card.tsx";
+import { Card, CardContent, CardHeader } from "@/components/ui/card.tsx";
 import {
   Tabs,
   TabsContent,
@@ -29,28 +29,30 @@ export default async function SearchResults({ query }: { query: string }) {
         <TabsContent value="movies" className="flex flex-col gap-4">
           {movies.length > 0
             ? movies.map((movie) => (
-                <Card key={movie.id} className="p-0">
-                  <CardContent className="min-h-36 p-0 flex">
-                    <MoviePoster
-                      movie={movie}
-                      className="h-full rounded-l-xl"
-                    />
-                    <div className="p-4 flex flex-col gap-2 justify-between">
-                      <div>
-                        <p className="text-title">{movie.title}</p>
-                        {movie.releaseDate && (
-                          <p className="text-subtitle">
-                            {formatDisplayDate(movie.releaseDate)}
-                          </p>
-                        )}
-                      </div>
-                      <p>{truncateText(movie.overview, 300)}</p>
-                    </div>
-                  </CardContent>
+                <Card key={movie.id} className="p-0 flex flex-row gap-0">
+                  <MoviePoster
+                    movie={movie}
+                    width={144}
+                    className="rounded-l-xl border-none"
+                  />
+                  <div className="py-4 flex flex-col justify-between w-full">
+                    <CardHeader>
+                      <p className="text-title">{movie.title}</p>
+                      {movie.releaseDate && (
+                        <p className="text-subtitle">
+                          {formatDisplayDate(movie.releaseDate)}
+                        </p>
+                      )}
+                    </CardHeader>
+                    <CardContent>
+                      {truncateText(movie.overview, 300)}
+                    </CardContent>
+                  </div>
                 </Card>
               ))
             : "There are no movies that matched your query."}
         </TabsContent>
+
         <TabsContent value="people">
           <div className="flex flex-col gap-4">
             {people.length > 0

@@ -122,13 +122,13 @@
 }
 
 h1 {
-  @apply my-4 text-3xl font-bold;
+  @apply text-3xl font-bold;
 }
 
 .text-title {
-  @apply text-lg font-semibold text-gray-700;
+  @apply text-lg font-semibold;
 }
 
 .text-subtitle {
-  @apply text-sm font-normal text-gray-500;
+  @apply text-sm font-normal;
 }
