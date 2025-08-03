@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, useAnimationFrame } from "framer-motion";
+import { motion, useAnimationFrame, useMotionValue } from "motion/react";
 import MoviePoster from "@/components/movie-poster.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils.ts";
 export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
   const velocity = -50; // px per second
 
-  const [x, setX] = useState(0);
+  const x = useMotionValue(0);
+
   const [tickerHovered, setTickerHovered] = useState(false);
   const [hoveredPosterIndex, setHoveredPosterIndex] = useState<number | null>(
     null
@@ -18,7 +19,7 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
 
   useAnimationFrame((_, delta) => {
     if (tickerHovered) return;
-    setX((prevX) => prevX + (velocity * delta) / 1000);
+    x.set(x.get() + (velocity * delta) / 1000);
   });
 
   return (

@@ -10,27 +10,26 @@ export default function MoviePoster({
   movie: Movie;
   className?: string;
 }) {
-  return movie.posterPath ? (
-    <div
-      className={cn("relative aspect-2/3 overflow-clip shadow-md", className)}
-    >
-      <Image
-        aria-hidden
-        src={`https://image.tmdb.org/t/p/w500/${movie.posterPath}`}
-        alt={`Poster of ${movie.title}`}
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        className="object-cover"
-      />
-    </div>
-  ) : (
-    <div
-      className={cn(
-        "relative aspect-2/3 flex items-center justify-center bg-gray-300",
-        className,
+  return (
+    <div className={cn("relative aspect-2/3 overflow-clip", className)}>
+      {movie.posterPath ? (
+        <Image
+          aria-hidden
+          src={`https://image.tmdb.org/t/p/w500/${movie.posterPath}`}
+          alt={`Poster of ${movie.title}`}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover"
+        />
+      ) : (
+        <div
+          className={cn(
+            "h-full w-full flex items-center justify-center bg-muted"
+          )}
+        >
+          <ImageIcon size={40} />
+        </div>
       )}
-    >
-      <ImageIcon />
     </div>
   );
 }
