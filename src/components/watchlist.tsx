@@ -20,17 +20,18 @@ export default function WatchList({ movies }: { movies: Movie[] }) {
         onValueChange={([value]) => setWidth(value)}
         className="w-[20%]"
       />
-      <motion.div drag className="w-8 h-8 bg-primary"></motion.div>
 
       <div className={cn("grid", colNum(width), gap(width))}>
         {movies.map((movie) => {
           return (
             <Link href={`/movies/${movie.id}`} key={movie.id}>
-              <MoviePoster
-                movie={movie}
-                width="100%"
-                className={cn("border-2", rounded(width))}
-              />
+              <motion.div>
+                <MoviePoster
+                  movie={movie}
+                  width="100%"
+                  className={cn("border-2", rounded(width))}
+                />
+              </motion.div>
             </Link>
           );
         })}
