@@ -29,7 +29,7 @@ export default function MoviePoster({
       ) : (
         <div
           className={cn(
-            "h-full w-full flex items-center justify-center bg-muted"
+            "h-full w-full flex items-center justify-center bg-muted",
           )}
         >
           <ImageIcon size={40} />

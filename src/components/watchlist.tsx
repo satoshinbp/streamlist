@@ -1,10 +1,11 @@
 "use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import MoviePoster from "@/components/movie-poster.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
-import { useState } from "react";
-import { Movie } from "@/data/tmdb/types.type.ts";
-import { cn } from "@/lib/utils";
+import type { Movie } from "@/data/tmdb/types.type.ts";
+import { cn } from "@/lib/utils.ts";
 
 const colNum = (width: number) => {
   switch (width) {
@@ -39,15 +40,21 @@ const colNum = (width: number) => {
 
 const gap = (width: number) => {
   if (width <= 2) return "gap-1";
+
   if (width <= 4) return "gap-2";
+
   if (width <= 6) return "gap-3";
+
   return "gap-4";
 };
 
 const rounded = (width: number) => {
   if (width <= 2) return "rounded-sm";
+
   if (width <= 4) return "rounded-md";
+
   if (width <= 6) return "rounded-lg";
+
   return "rounded-xl";
 };
 

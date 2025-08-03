@@ -14,7 +14,7 @@ export default function MoviePosterTicker({ movies }: { movies: Movie[] }) {
 
   const [tickerHovered, setTickerHovered] = useState(false);
   const [hoveredPosterIndex, setHoveredPosterIndex] = useState<number | null>(
-    null
+    null,
   );
 
   useAnimationFrame((_, delta) => {
