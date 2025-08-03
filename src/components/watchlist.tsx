@@ -7,6 +7,35 @@ import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
+export default function WatchList({ movies }: { movies: Movie[] }) {
+  const [width, setWidth] = useState(7);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Slider
+        value={[width]}
+        min={1}
+        max={12}
+        onValueChange={([value]) => setWidth(value)}
+        className="w-[20%]"
+      />
+      <div className={cn("grid", colNum(width), gap(width))}>
+        {movies.map((movie) => {
+          return (
+            <Link href={`/movies/${movie.id}`} key={movie.id}>
+              <MoviePoster
+                movie={movie}
+                width="100%"
+                className={rounded(width)}
+              />
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 const colNum = (width: number) => {
   switch (width) {
     case 1:
@@ -57,32 +86,3 @@ const rounded = (width: number) => {
 
   return "rounded-xl";
 };
-
-export default function WatchList({ movies }: { movies: Movie[] }) {
-  const [width, setWidth] = useState(7);
-
-  return (
-    <div className="flex flex-col gap-4">
-      <Slider
-        value={[width]}
-        min={1}
-        max={12}
-        onValueChange={([value]) => setWidth(value)}
-        className="w-[20%]"
-      />
-      <div className={cn("grid", colNum(width), gap(width))}>
-        {movies.map((movie) => {
-          return (
-            <Link href={`/movies/${movie.id}`} key={movie.id}>
-              <MoviePoster
-                movie={movie}
-                width="100%"
-                className={rounded(width)}
-              />
-            </Link>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
