@@ -4,16 +4,34 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { XIcon } from "lucide-react";
 import { motion } from "motion/react";
+import { toast } from "sonner";
 import MoviePoster from "@/components/movie-poster.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
-export default function WatchList({ movies }: { movies: Movie[] }) {
+export default function WatchList({ data }: { data: Movie[] }) {
+  const [movies, setMovies] = useState(data);
   const [width, setWidth] = useState(7);
   const [dragging, setDragging] = useState(false);
+  const [overButton, setOverButton] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const handleDelete = (id: number) => {
+    toast.promise(
+      fetch("/api/watchlist", { method: "POST", body: JSON.stringify({ id }) }),
+      {
+        loading: "Removing movie from watchlist...",
+        success: () => {
+          setMovies((prev) => prev.filter((m) => m.id !== id));
+
+          return "Movie removed from watchlist";
+        },
+        error: "Failed to remove movie from watchlist",
+      },
+    );
+  };
 
   return (
     <div className="relative flex flex-col gap-4 my-2">
@@ -32,22 +50,22 @@ export default function WatchList({ movies }: { movies: Movie[] }) {
               key={movie.id}
               drag
               dragSnapToOrigin
-              onDragStart={() => setDragging(true)}
-              onDragEnd={({ clientX, clientY }: PointerEvent) => {
+              onDrag={({ clientX, clientY }: PointerEvent) => {
                 if (!buttonRef.current) return;
 
                 const buttonRect = buttonRef.current.getBoundingClientRect();
-
-                const isOverButton =
+                setOverButton(
                   clientX >= buttonRect.left &&
-                  clientX <= buttonRect.right &&
-                  clientY >= buttonRect.top &&
-                  clientY <= buttonRect.bottom;
-
-                if (isOverButton) {
-                  console.log(`🎯 Dropped on button: ${movie.title}`);
+                    clientX <= buttonRect.right &&
+                    clientY >= buttonRect.top &&
+                    clientY <= buttonRect.bottom,
+                );
+              }}
+              onDragStart={() => setDragging(true)}
+              onDragEnd={() => {
+                if (overButton) {
+                  handleDelete(movie.id);
                 }
-
                 setDragging(false);
               }}
             >
@@ -75,9 +93,12 @@ export default function WatchList({ movies }: { movies: Movie[] }) {
       {dragging && (
         <Button
           ref={buttonRef}
-          variant="secondary"
+          variant={overButton ? "destructive" : "secondary"}
           size="icon"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 size-10 shadow-lg"
+          className={cn(
+            "fixed bottom-6 left-1/2 -translate-x-1/2 z-50 size-10 shadow-lg",
+            overButton && "scale-120",
+          )}
         >
           <XIcon />
         </Button>

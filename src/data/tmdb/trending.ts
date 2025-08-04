@@ -5,6 +5,6 @@ const fetchMovies = async (
   timeWindow: "day" | "week",
 ): Promise<{
   results: Movie[];
-}> => await tmdb.get(`trending/movie/${timeWindow}`);
+}> => await tmdb.get(`/trending/movie/${timeWindow}`);
 
 export default { fetchMovies };

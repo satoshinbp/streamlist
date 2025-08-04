@@ -7,7 +7,7 @@ export default async function WatchlistPage() {
   return (
     <div className="felx flex-col gap-4">
       <h1>Watch List</h1>
-      <Watchlist movies={movies} />
+      <Watchlist data={movies} />
     </div>
   );
 }

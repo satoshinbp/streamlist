@@ -1,7 +1,7 @@
 import tmdb from "@/data/tmdb/fetcher.ts";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 
-const BASE_PATH = "account/11187415/";
+const BASE_PATH = "/account/11187415";
 
 const fetchWatchlist = async (): Promise<{
   results: Movie[];
@@ -12,4 +12,12 @@ const fetchWatchlist = async (): Promise<{
   return await tmdb.get(`${BASE_PATH}/watchlist/movies`);
 };
 
-export default { fetchWatchlist };
+const deleteFromWatchlist = async (id: number): Promise<void> => {
+  return await tmdb.post(`${BASE_PATH}/watchlist`, {
+    media_type: "movie",
+    media_id: id,
+    watchlist: false,
+  });
+};
+
+export default { fetchWatchlist, deleteFromWatchlist };

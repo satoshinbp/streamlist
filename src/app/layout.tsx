@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Nav from "@/components/nav.tsx";
+import { Toaster } from "@/components/ui/sonner.tsx";
 
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({
           </div>
         </header>
         <main className="container m-auto px-6 py-4">{children}</main>
+        <Toaster />
       </body>
     </html>
   );
