@@ -11,15 +11,11 @@ export default async function SearchPage(props: Props) {
 
   return (
     <>
-      <div className="max-w-6xl m-auto px-4">
-        <SearchBox initialValue={query} />
-      </div>
+      <SearchBox initialValue={query} />
 
       <div className="border-b" />
 
-      <div className="max-w-6xl m-auto p-4">
-        <SearchResults query={query} />
-      </div>
+      <SearchResults query={query} />
     </>
   );
 }

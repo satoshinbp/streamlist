@@ -34,7 +34,7 @@ export default function RootLayout({
             <Nav />
           </div>
         </header>
-        <main className="container max-w-6xl m-auto px-6 py-4">{children}</main>
+        <main className="container m-auto px-6 py-4">{children}</main>
       </body>
     </html>
   );
