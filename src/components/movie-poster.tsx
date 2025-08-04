@@ -7,11 +7,13 @@ export default function MoviePoster({
   movie,
   width,
   height,
+  draggable = true,
   className,
 }: {
   movie: Movie;
   width?: number | string;
   height?: number | string;
+  draggable?: boolean;
   className?: string;
 }) {
   return (
@@ -27,6 +29,7 @@ export default function MoviePoster({
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
+          draggable={draggable}
         />
       ) : (
         <div

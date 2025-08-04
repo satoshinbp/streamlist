@@ -1,18 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import { XIcon } from "lucide-react";
 import { motion } from "motion/react";
 import MoviePoster from "@/components/movie-poster.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
 export default function WatchList({ movies }: { movies: Movie[] }) {
   const [width, setWidth] = useState(7);
+  const [dragging, setDragging] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="flex flex-col gap-4 my-2">
+    <div className="relative flex flex-col gap-4 my-2">
       <Slider
         value={[width]}
         min={1}
@@ -24,18 +28,60 @@ export default function WatchList({ movies }: { movies: Movie[] }) {
       <div className={cn("grid", colNum(width), gap(width))}>
         {movies.map((movie) => {
           return (
-            <Link href={`/movies/${movie.id}`} key={movie.id}>
-              <motion.div>
+            <motion.div
+              key={movie.id}
+              drag
+              dragSnapToOrigin
+              onDragStart={() => setDragging(true)}
+              onDragEnd={({ clientX, clientY }: PointerEvent) => {
+                if (!buttonRef.current) return;
+
+                const buttonRect = buttonRef.current.getBoundingClientRect();
+
+                const isOverButton =
+                  clientX >= buttonRect.left &&
+                  clientX <= buttonRect.right &&
+                  clientY >= buttonRect.top &&
+                  clientY <= buttonRect.bottom;
+
+                if (isOverButton) {
+                  console.log(`🎯 Dropped on button: ${movie.title}`);
+                }
+
+                setDragging(false);
+              }}
+            >
+              <Link
+                href={`/movies/${movie.id}`}
+                onClick={(e) => {
+                  if (dragging) {
+                    e.preventDefault();
+                  }
+                }}
+                draggable={false}
+              >
                 <MoviePoster
                   movie={movie}
                   width="100%"
                   className={cn("border-2", rounded(width))}
+                  draggable={false}
                 />
-              </motion.div>
-            </Link>
+              </Link>
+            </motion.div>
           );
         })}
       </div>
+
+      {dragging && (
+        <Button
+          ref={buttonRef}
+          variant="secondary"
+          size="icon"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 size-10 shadow-lg"
+        >
+          <XIcon />
+        </Button>
+      )}
     </div>
   );
 }
