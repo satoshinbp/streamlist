@@ -20,7 +20,10 @@ export default function WatchList({ data }: { data: Movie[] }) {
 
   const handleDelete = (id: number) => {
     toast.promise(
-      fetch("/api/watchlist", { method: "POST", body: JSON.stringify({ id }) }),
+      fetch("/api/watchlist/remove", {
+        method: "POST",
+        body: JSON.stringify({ id }),
+      }),
       {
         loading: "Removing movie from watchlist...",
         success: () => {

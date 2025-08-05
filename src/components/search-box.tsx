@@ -31,19 +31,19 @@ export default function SearchBox({
 
   return (
     <div className={cn("relative", className)}>
-      <Search
-        size={16}
-        className="absolute left-0 top-1/2 -translate-y-1/2 search-muted-foreground pointer-events-none"
-        aria-hidden="true"
-      />
+      <Button
+        variant="ghost"
+        size="icon"
+        disabled
+        className="absolute left-0 top-1/2 -translate-y-1/2"
+      >
+        <Search size={16} aria-hidden="true" />
+      </Button>
       <Input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Search for a movie, tv show, person...."
-        className={cn(
-          "rounded-none border-none border-b px-8 h-10",
-          "focus-visible:ring-0",
-        )}
+        className="px-8"
       />
       <Button
         variant="ghost"

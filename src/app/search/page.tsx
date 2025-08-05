@@ -10,12 +10,9 @@ export default async function SearchPage(props: Props) {
   const query = searchParams?.query ?? "";
 
   return (
-    <>
+    <div className="flex flex-col gap-2">
       <SearchBox initialValue={query} />
-
-      <div className="border-b" />
-
       <SearchResults query={query} />
-    </>
+    </div>
   );
 }

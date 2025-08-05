@@ -12,7 +12,15 @@ const fetchWatchlist = async (): Promise<{
   return await tmdb.get(`${BASE_PATH}/watchlist/movies`);
 };
 
-const deleteFromWatchlist = async (id: number): Promise<void> => {
+const addToWatchlist = async (id: number): Promise<void> => {
+  return await tmdb.post(`${BASE_PATH}/watchlist`, {
+    media_type: "movie",
+    media_id: id,
+    watchlist: true,
+  });
+};
+
+const removeFromWatchlist = async (id: number): Promise<void> => {
   return await tmdb.post(`${BASE_PATH}/watchlist`, {
     media_type: "movie",
     media_id: id,
@@ -20,4 +28,8 @@ const deleteFromWatchlist = async (id: number): Promise<void> => {
   });
 };
 
-export default { fetchWatchlist, deleteFromWatchlist };
+export default {
+  fetchWatchlist,
+  addToWatchlist,
+  removeFromWatchlist,
+};

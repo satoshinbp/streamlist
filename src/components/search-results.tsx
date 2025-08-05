@@ -1,6 +1,5 @@
-import MoviePoster from "@/components/movie-poster.tsx";
+import MovieSummaryCard from "@/components/movie-summary-card.tsx";
 import Profile from "@/components/profile.tsx";
-import { Card, CardContent, CardHeader } from "@/components/ui/card.tsx";
 import {
   Tabs,
   TabsContent,
@@ -8,8 +7,6 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs.tsx";
 import tmdb from "@/data/tmdb/index.ts";
-import { formatDisplayDate } from "@/lib/date.ts";
-import { truncateText } from "@/lib/text.ts";
 
 export default async function SearchResults({ query }: { query: string }) {
   const { results: movies } = await tmdb.search.movie({
@@ -29,26 +26,7 @@ export default async function SearchResults({ query }: { query: string }) {
         <TabsContent value="movies" className="flex flex-col gap-4">
           {movies.length > 0
             ? movies.map((movie) => (
-                <Card key={movie.id} className="p-0 flex flex-row gap-0">
-                  <MoviePoster
-                    movie={movie}
-                    width={144}
-                    className="rounded-l-xl border-none"
-                  />
-                  <div className="py-4 flex flex-col justify-between w-full">
-                    <CardHeader>
-                      <p className="text-title">{movie.title}</p>
-                      {movie.releaseDate && (
-                        <p className="text-subtitle">
-                          {formatDisplayDate(movie.releaseDate)}
-                        </p>
-                      )}
-                    </CardHeader>
-                    <CardContent>
-                      {truncateText(movie.overview, 300)}
-                    </CardContent>
-                  </div>
-                </Card>
+                <MovieSummaryCard key={movie.id} movie={movie} />
               ))
             : "There are no movies that matched your query."}
         </TabsContent>
