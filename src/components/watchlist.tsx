@@ -113,50 +113,50 @@ export default function WatchList({ data }: { data: Movie[] }) {
 const colNum = (width: number) => {
   switch (width) {
     case 1:
-      return "grid-cols-12";
-    case 2:
-      return "grid-cols-11";
-    case 3:
-      return "grid-cols-10";
-    case 4:
-      return "grid-cols-9";
-    case 5:
-      return "grid-cols-8";
-    case 6:
-      return "grid-cols-7";
-    case 7:
-      return "grid-cols-6";
-    case 8:
-      return "grid-cols-5";
-    case 9:
-      return "grid-cols-4";
-    case 10:
-      return "grid-cols-3";
-    case 11:
-      return "grid-cols-2";
-    case 12:
       return "grid-cols-1";
+    case 2:
+      return "grid-cols-2";
+    case 3:
+      return "grid-cols-3";
+    case 4:
+      return "grid-cols-4";
+    case 5:
+      return "grid-cols-5";
+    case 6:
+      return "grid-cols-6";
+    case 7:
+      return "grid-cols-7";
+    case 8:
+      return "grid-cols-8";
+    case 9:
+      return "grid-cols-9";
+    case 10:
+      return "grid-cols-10";
+    case 11:
+      return "grid-cols-11";
+    case 12:
+      return "grid-cols-12";
     default:
       return "grid-cols-6";
   }
 };
 
 const gap = (width: number) => {
-  if (width <= 2) return "gap-1";
+  if (width > 10) return "gap-1";
 
-  if (width <= 4) return "gap-2";
+  if (width > 8) return "gap-2";
 
-  if (width <= 6) return "gap-3";
+  if (width > 6) return "gap-3";
 
   return "gap-4";
 };
 
 const rounded = (width: number) => {
-  if (width <= 2) return "rounded-sm";
+  if (width > 10) return "rounded-sm";
 
-  if (width <= 4) return "rounded-md";
+  if (width > 8) return "rounded-md";
 
-  if (width <= 6) return "rounded-lg";
+  if (width > 6) return "rounded-lg";
 
   return "rounded-xl";
 };
