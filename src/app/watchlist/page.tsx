@@ -1,8 +1,17 @@
 import Watchlist from "@/components/watchlist.tsx";
 import tmdb from "@/data/tmdb/index.ts";
+import type { Movie } from "@/data/tmdb/types.type.ts";
 
 export default async function WatchlistPage() {
-  const movies = (await tmdb.account.fetchWatchlist()).results;
+  let page = 1;
+  const movies: Movie[] = [];
+  while (true) {
+    const res = await tmdb.account.fetchWatchlist(page);
+    movies.push(...res.results);
+
+    if (page >= res.totalPages) break;
+    page++;
+  }
 
   return (
     <div className="felx flex-col gap-4">
