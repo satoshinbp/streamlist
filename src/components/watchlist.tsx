@@ -1,11 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { XIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
-import MoviePoster from "@/components/movie-poster.tsx";
+import MovieLink from "@/components/movie-link.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
@@ -72,22 +71,14 @@ export default function WatchList({ data }: { data: Movie[] }) {
                 setDragging(false);
               }}
             >
-              <Link
-                href={`/movies/${movie.id}`}
-                onClick={(e) => {
-                  if (dragging) {
-                    e.preventDefault();
-                  }
-                }}
+              <MovieLink
+                movie={movie}
+                width="100%"
                 draggable={false}
-              >
-                <MoviePoster
-                  movie={movie}
-                  width="100%"
-                  className={cn("border-2", rounded(width))}
-                  draggable={false}
-                />
-              </Link>
+                unoptimized
+                disabled={dragging}
+                className={rounded(width)}
+              />
             </motion.div>
           );
         })}

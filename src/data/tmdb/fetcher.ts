@@ -22,6 +22,7 @@ async function request<T>(
   });
 
   if (!res.ok) {
+    console.log(res);
     throw new Error(`Request failed: ${res.status} ${res.statusText}`);
   }
 

@@ -3,19 +3,23 @@ import { ImageIcon } from "lucide-react";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
+export interface MoviePosterProps {
+  movie: Movie;
+  width?: number | string;
+  height?: number | string;
+  draggable?: boolean;
+  unoptimized?: boolean;
+  className?: string;
+}
+
 export default function MoviePoster({
   movie,
   width,
   height,
   draggable = true,
+  unoptimized = false,
   className,
-}: {
-  movie: Movie;
-  width?: number | string;
-  height?: number | string;
-  draggable?: boolean;
-  className?: string;
-}) {
+}: MoviePosterProps) {
   return (
     <div
       style={{ width, height }}
@@ -30,6 +34,7 @@ export default function MoviePoster({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
           draggable={draggable}
+          unoptimized={unoptimized}
         />
       ) : (
         <div
