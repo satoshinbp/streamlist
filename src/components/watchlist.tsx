@@ -73,11 +73,10 @@ export default function WatchList({ data }: { data: Movie[] }) {
             >
               <MovieLink
                 movie={movie}
-                width="100%"
                 draggable={false}
                 unoptimized
                 disabled={dragging}
-                className={rounded(width)}
+                className={cn(rounded(width), "w-full")}
               />
             </motion.div>
           );

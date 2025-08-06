@@ -5,25 +5,23 @@ import { cn } from "@/lib/utils.ts";
 
 export interface MoviePosterProps {
   movie: Movie;
-  width?: number | string;
-  height?: number | string;
   draggable?: boolean;
   unoptimized?: boolean;
+  ref?: React.Ref<HTMLDivElement>;
   className?: string;
 }
 
 export default function MoviePoster({
   movie,
-  width,
-  height,
   draggable = true,
   unoptimized = false,
+  ref,
   className,
 }: MoviePosterProps) {
   return (
     <div
-      style={{ width, height }}
       className={cn("relative aspect-2/3 overflow-clip", className)}
+      ref={ref}
     >
       {movie.posterPath ? (
         <Image

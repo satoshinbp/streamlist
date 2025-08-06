@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import type { MoviePosterProps } from "@/components/movie-poster.tsx";
@@ -19,6 +19,7 @@ export default function MovieLink({
   disabled?: boolean;
 } & MoviePosterProps) {
   const [hovered, setHovered] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   return (
     <motion.div
@@ -44,9 +45,24 @@ export default function MovieLink({
             className,
           )}
           {...props}
+          ref={ref}
         />
         {hovered && (
-          <div className="absolute top-0 left-0 right-0 bottom-0 p-2 flex items-center justify-center text-center font-bold text-lg">
+          <div
+            className={cn(
+              "absolute top-0 left-0 right-0 bottom-0 p-2",
+              "flex items-center justify-center text-center font-bold",
+              !ref.current
+                ? "text-sm"
+                : ref.current.offsetWidth < 100
+                  ? "text-xs"
+                  : ref.current.offsetWidth < 140
+                    ? "text-sm"
+                    : ref.current.offsetWidth < 180
+                      ? "text-md"
+                      : "text-lg",
+            )}
+          >
             {movie.title}
           </div>
         )}
