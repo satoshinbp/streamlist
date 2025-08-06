@@ -10,6 +10,11 @@ import {
   CardContent,
   CardHeader,
 } from "@/components/ui/card.tsx";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { formatDisplayDate } from "@/lib/date.ts";
 import { truncateText } from "@/lib/text.ts";
@@ -33,8 +38,7 @@ export default function MovieSummaryCard({ movie }: { movie: Movie }) {
     <Card className="p-0 flex flex-row gap-0">
       <MoviePoster
         movie={movie}
-        width={144}
-        className="rounded-l-xl border-none"
+        className="rounded-l-xl border-none w-[144px]"
       />
       <div className="py-4 flex flex-col justify-between w-full">
         <CardHeader>
@@ -45,9 +49,16 @@ export default function MovieSummaryCard({ movie }: { movie: Movie }) {
             </p>
           )}
           <CardAction>
-            <Button variant="ghost" size="icon" onClick={addToWatchlist}>
-              <Plus />
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon" onClick={addToWatchlist}>
+                  <Plus />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Add to Watchlist</p>
+              </TooltipContent>
+            </Tooltip>
           </CardAction>
         </CardHeader>
         <CardContent>{truncateText(movie.overview, 300)}</CardContent>
