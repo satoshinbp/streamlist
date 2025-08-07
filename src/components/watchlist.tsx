@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { XIcon } from "lucide-react";
 import { motion } from "motion/react";
+import seedrandom from "seedrandom";
 import { toast } from "sonner";
 import MovieLink from "@/components/movie-link.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -10,8 +11,25 @@ import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
+const createAnimationValues = (id: number) => {
+  const rng = seedrandom(id.toString());
+
+  return {
+    scale: 0.8 + rng() * 0.4,
+    stiffness: 120 + rng() * 40,
+    damping: 16 + rng() * 6,
+    bounce: 0.5 + rng() * 0.5,
+    delay: rng() * 0.3,
+  };
+};
+
 export default function WatchList({ data }: { data: Movie[] }) {
-  const [movies, setMovies] = useState(data);
+  const [movies, setMovies] = useState(
+    data.map((movie) => ({
+      ...movie,
+      animate: createAnimationValues(movie.id),
+    })),
+  );
   const [width, setWidth] = useState(7);
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
@@ -46,41 +64,56 @@ export default function WatchList({ data }: { data: Movie[] }) {
       />
 
       <div className={cn("grid", colNum(width), gap(width))}>
-        {movies.map((movie) => {
-          return (
-            <motion.div
-              key={movie.id}
-              drag
-              dragSnapToOrigin
-              onDrag={({ clientX, clientY }: PointerEvent) => {
-                if (!buttonRef.current) return;
+        {movies.map((movie) => (
+          <motion.div
+            key={movie.id}
+            drag
+            dragSnapToOrigin
+            initial={{
+              y: -100,
+              opacity: 0,
+              scale: movie.animate.scale,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+              scale: 1,
+            }}
+            transition={{
+              type: "spring",
+              stiffness: movie.animate.stiffness,
+              damping: movie.animate.damping,
+              bounce: movie.animate.bounce,
+              delay: movie.animate.delay,
+            }}
+            onDrag={({ clientX, clientY }: PointerEvent) => {
+              if (!buttonRef.current) return;
 
-                const buttonRect = buttonRef.current.getBoundingClientRect();
-                setOverButton(
-                  clientX >= buttonRect.left &&
-                    clientX <= buttonRect.right &&
-                    clientY >= buttonRect.top &&
-                    clientY <= buttonRect.bottom,
-                );
-              }}
-              onDragStart={() => setDragging(true)}
-              onDragEnd={() => {
-                if (overButton) {
-                  handleDelete(movie.id);
-                }
-                setDragging(false);
-              }}
-            >
-              <MovieLink
-                movie={movie}
-                draggable={false}
-                unoptimized
-                disabled={dragging}
-                className={cn(rounded(width), "w-full")}
-              />
-            </motion.div>
-          );
-        })}
+              const buttonRect = buttonRef.current.getBoundingClientRect();
+              setOverButton(
+                clientX >= buttonRect.left &&
+                  clientX <= buttonRect.right &&
+                  clientY >= buttonRect.top &&
+                  clientY <= buttonRect.bottom,
+              );
+            }}
+            onDragStart={() => setDragging(true)}
+            onDragEnd={() => {
+              if (overButton) {
+                handleDelete(movie.id);
+              }
+              setDragging(false);
+            }}
+          >
+            <MovieLink
+              movie={movie}
+              draggable={false}
+              unoptimized
+              disabled={dragging}
+              className={cn(rounded(width), "w-full")}
+            />
+          </motion.div>
+        ))}
       </div>
 
       {dragging && (
