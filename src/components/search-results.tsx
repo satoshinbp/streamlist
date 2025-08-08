@@ -38,7 +38,7 @@ export default async function SearchResults({ query }: { query: string }) {
                   <div className="flex items-center gap-4" key={person.id}>
                     <Profile person={person} className="size-12" />
                     <div>
-                      <p className="text-title">{person.name}</p>
+                      <h4>{person.name}</h4>
                       <p>
                         {person.knownForDepartment}
                         {" / "}

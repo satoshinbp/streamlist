@@ -122,13 +122,29 @@
 }
 
 h1 {
-  @apply text-3xl font-bold;
+  @apply text-3xl font-bold text-primary;
 }
 
-.text-title {
-  @apply text-lg font-semibold;
+h2 {
+  @apply text-2xl font-bold text-primary;
+}
+
+h3 {
+  @apply text-xl font-bold text-primary;
+}
+
+h4 {
+  @apply text-lg font-semibold text-primary;
+}
+
+h5 {
+  @apply text-base font-semibold text-primary;
+}
+
+h6 {
+  @apply text-base font-normal text-primary;
 }
 
 .text-subtitle {
-  @apply text-sm font-normal;
+  @apply text-sm font-normal opacity-50;
 }

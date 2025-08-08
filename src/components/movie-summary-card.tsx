@@ -42,7 +42,7 @@ export default function MovieSummaryCard({ movie }: { movie: Movie }) {
       />
       <div className="py-4 flex flex-col justify-between w-full">
         <CardHeader>
-          <p className="text-title">{movie.title}</p>
+          <h4>{movie.title}</h4>
           {movie.releaseDate && (
             <p className="text-subtitle">
               {formatDisplayDate(movie.releaseDate)}
