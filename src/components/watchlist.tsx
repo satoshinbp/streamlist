@@ -6,8 +6,8 @@ import { motion } from "motion/react";
 import seedrandom from "seedrandom";
 import { toast } from "sonner";
 import MovieLink from "@/components/movie-link.tsx";
+import Toolbar from "@/components/toolbar.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -30,6 +30,7 @@ export default function WatchList({ data }: { data: Movie[] }) {
       animate: createAnimationValues(movie.id),
     })),
   );
+  const [sort, setSort] = useState<keyof Movie | "">("");
   const [width, setWidth] = useState(7);
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
@@ -55,65 +56,81 @@ export default function WatchList({ data }: { data: Movie[] }) {
 
   return (
     <div className="relative flex flex-col gap-4 my-2">
-      <Slider
-        value={[width]}
-        min={1}
-        max={12}
-        onValueChange={([value]) => setWidth(value)}
-        className="w-[20%]"
+      <Toolbar
+        sort={{ onSelect: (value) => setSort(value) }}
+        slider={{
+          value: width,
+          onChange: (value) => setWidth(value),
+          min: 1,
+          max: 12,
+        }}
       />
 
       <div className={cn("grid", colNum(width), gap(width))}>
-        {movies.map((movie) => (
-          <motion.div
-            key={movie.id}
-            drag
-            dragSnapToOrigin
-            initial={{
-              y: -100,
-              opacity: 0,
-              scale: movie.animate.scale,
-            }}
-            animate={{
-              y: 0,
-              opacity: 1,
-              scale: 1,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: movie.animate.stiffness,
-              damping: movie.animate.damping,
-              bounce: movie.animate.bounce,
-              delay: movie.animate.delay,
-            }}
-            onDrag={({ clientX, clientY }: PointerEvent) => {
-              if (!buttonRef.current) return;
-
-              const buttonRect = buttonRef.current.getBoundingClientRect();
-              setOverButton(
-                clientX >= buttonRect.left &&
-                  clientX <= buttonRect.right &&
-                  clientY >= buttonRect.top &&
-                  clientY <= buttonRect.bottom,
+        {movies
+          .sort((a, b) => {
+            if (sort === "releaseDate") {
+              return (
+                new Date(a.releaseDate).getTime() - new Date(b[sort]).getTime()
               );
-            }}
-            onDragStart={() => setDragging(true)}
-            onDragEnd={() => {
-              if (overButton) {
-                handleDelete(movie.id);
-              }
-              setDragging(false);
-            }}
-          >
-            <MovieLink
-              movie={movie}
-              draggable={false}
-              unoptimized
-              disabled={dragging}
-              className={cn(rounded(width), "w-full")}
-            />
-          </motion.div>
-        ))}
+            }
+
+            if (sort === "popularity") {
+              return a.popularity - b.popularity;
+            }
+
+            return 0;
+          })
+          .map((movie) => (
+            <motion.div
+              key={movie.id}
+              drag
+              dragSnapToOrigin
+              initial={{
+                y: -100,
+                opacity: 0,
+                scale: movie.animate.scale,
+              }}
+              animate={{
+                y: 0,
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: movie.animate.stiffness,
+                damping: movie.animate.damping,
+                bounce: movie.animate.bounce,
+                delay: movie.animate.delay,
+              }}
+              onDrag={({ clientX, clientY }: PointerEvent) => {
+                if (!buttonRef.current) return;
+
+                const buttonRect = buttonRef.current.getBoundingClientRect();
+                setOverButton(
+                  clientX >= buttonRect.left &&
+                    clientX <= buttonRect.right &&
+                    clientY >= buttonRect.top &&
+                    clientY <= buttonRect.bottom,
+                );
+              }}
+              onDragStart={() => setDragging(true)}
+              onDragEnd={() => {
+                if (overButton) {
+                  handleDelete(movie.id);
+                }
+                setDragging(false);
+              }}
+            >
+              <MovieLink
+                movie={movie}
+                draggable={false}
+                unoptimized
+                disabled={dragging}
+                className={cn(rounded(width), "w-full")}
+              />
+            </motion.div>
+          ))}
       </div>
 
       {dragging && (
