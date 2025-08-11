@@ -21,16 +21,24 @@ import { Slider } from "@/components/ui/slider.tsx";
 import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
-const sortingOptions: { label: string; value: keyof Movie }[] = [
+const sortingOptions = [
   {
-    value: "releaseDate",
-    label: "Release Date",
+    label: "Release Date (asc)",
+    value: "releaseDate.asc",
   },
   {
-    value: "popularity",
-    label: "Popularity",
+    label: "Release Date (desc)",
+    value: "releaseDate.desc",
   },
-];
+  {
+    label: "Popularity (asc)",
+    value: "popularity.asc",
+  },
+  {
+    label: "Popularity (desc)",
+    value: "popularity.desc",
+  },
+] as const;
 
 export default function Toolbar({
   sort,
@@ -73,10 +81,10 @@ export default function Toolbar({
             <CommandList>
               <CommandEmpty>Not found.</CommandEmpty>
               <CommandGroup>
-                {sortingOptions.map((framework) => (
+                {sortingOptions.map((option) => (
                   <CommandItem
-                    key={framework.value}
-                    value={framework.value}
+                    key={option.value}
+                    value={option.value}
                     onSelect={(currentValue) => {
                       const newValue =
                         currentValue === value
@@ -87,11 +95,11 @@ export default function Toolbar({
                       setOpen(false);
                     }}
                   >
-                    {framework.label}
+                    {option.label}
                     <Check
                       className={cn(
                         "ml-auto",
-                        value === framework.value ? "opacity-100" : "opacity-0",
+                        value === option.value ? "opacity-100" : "opacity-0",
                       )}
                     />
                   </CommandItem>

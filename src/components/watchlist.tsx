@@ -30,7 +30,7 @@ export default function WatchList({ data }: { data: Movie[] }) {
       animate: createAnimationValues(movie.id),
     })),
   );
-  const [sort, setSort] = useState<keyof Movie | "">("");
+  const [sort, setSort] = useState("releaseDate.desc");
   const [width, setWidth] = useState(7);
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
@@ -69,14 +69,18 @@ export default function WatchList({ data }: { data: Movie[] }) {
       <div className={cn("grid", colNum(width), gap(width))}>
         {movies
           .sort((a, b) => {
-            if (sort === "releaseDate") {
+            const [sortBy, sortDir] = sort.split(".");
+            const dir = sortDir === "asc" ? 1 : -1;
+
+            if (sortBy === "releaseDate") {
               return (
-                new Date(a.releaseDate).getTime() - new Date(b[sort]).getTime()
+                dir *
+                (new Date(a[sortBy]).getTime() - new Date(b[sortBy]).getTime())
               );
             }
 
-            if (sort === "popularity") {
-              return a.popularity - b.popularity;
+            if (sortBy === "popularity") {
+              return dir * (a.popularity - b.popularity);
             }
 
             return 0;
