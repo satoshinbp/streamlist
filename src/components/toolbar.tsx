@@ -1,42 +1,32 @@
 "use client";
 
-import { useState } from "react";
 import * as ToolbarPrimitive from "@radix-ui/react-toolbar";
-import { Check, ChevronsUpDown, FileIcon } from "lucide-react";
-import { Button } from "@/components/ui/button.tsx";
+import { FileIcon } from "lucide-react";
 import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command.tsx";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover.tsx";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
-import type { Movie } from "@/data/tmdb/types.type.ts";
-import { cn } from "@/lib/utils.ts";
 
 const sortingOptions = [
-  {
-    label: "Release Date (asc)",
-    value: "releaseDate.asc",
-  },
   {
     label: "Release Date (desc)",
     value: "releaseDate.desc",
   },
   {
-    label: "Popularity (asc)",
-    value: "popularity.asc",
+    label: "Release Date (asc)",
+    value: "releaseDate.asc",
   },
   {
     label: "Popularity (desc)",
     value: "popularity.desc",
+  },
+  {
+    label: "Popularity (asc)",
+    value: "popularity.asc",
   },
 ] as const;
 
@@ -45,7 +35,8 @@ export default function Toolbar({
   slider,
 }: {
   sort: {
-    onSelect: (value: keyof Movie | "") => void;
+    value: string;
+    onSelect: (value: string) => void;
   };
   slider: {
     value: number;
@@ -55,60 +46,20 @@ export default function Toolbar({
     className?: string;
   };
 }) {
-  const [open, setOpen] = useState(false);
-  const [value, setValue] = useState("");
-
   return (
     <ToolbarPrimitive.Root className="flex items-center justify-between w-full min-w-max rounded-md bg-card border px-3 py-2">
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            className="w-[200px] justify-between"
-          >
-            {value
-              ? sortingOptions.find((o) => o.value === value)?.label
-              : "Sort by"}
-            <ChevronsUpDown className="opacity-50" />
-          </Button>
-        </PopoverTrigger>
-
-        <PopoverContent className="w-[200px] p-0">
-          <Command>
-            <CommandInput className="h-9" />
-            <CommandList>
-              <CommandEmpty>Not found.</CommandEmpty>
-              <CommandGroup>
-                {sortingOptions.map((option) => (
-                  <CommandItem
-                    key={option.value}
-                    value={option.value}
-                    onSelect={(currentValue) => {
-                      const newValue =
-                        currentValue === value
-                          ? ""
-                          : (currentValue as keyof Movie);
-                      sort.onSelect(newValue);
-                      setValue(newValue);
-                      setOpen(false);
-                    }}
-                  >
-                    {option.label}
-                    <Check
-                      className={cn(
-                        "ml-auto",
-                        value === option.value ? "opacity-100" : "opacity-0",
-                      )}
-                    />
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
+      <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
+        <SelectTrigger className="w-[180px]">
+          <SelectValue placeholder="Theme" />
+        </SelectTrigger>
+        <SelectContent>
+          {sortingOptions.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
       <div className="w-[20%] flex items-center gap-2">
         <FileIcon size={36} />

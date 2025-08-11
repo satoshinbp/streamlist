@@ -57,7 +57,7 @@ export default function WatchList({ data }: { data: Movie[] }) {
   return (
     <div className="relative flex flex-col gap-4 my-2">
       <Toolbar
-        sort={{ onSelect: (value) => setSort(value) }}
+        sort={{ value: sort, onSelect: (value) => setSort(value) }}
         slider={{
           value: width,
           onChange: (value) => setWidth(value),
