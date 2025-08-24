@@ -55,3 +55,25 @@ export interface Person {
     mediaType: string;
   })[];
 }
+
+export interface WatchProvider {
+  logPath: string;
+  providerId: number;
+  providerName: string;
+  displayPriority: number;
+}
+
+export interface WatchProviders {
+  link: string;
+  flatrate?: WatchProvider[];
+  rent?: WatchProvider[];
+  buy?: WatchProvider[];
+}
+
+export interface MovieWatchProviders {
+  id: number;
+  results: {
+    ca: WatchProviders;
+    jp: WatchProviders;
+  };
+}

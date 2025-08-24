@@ -7,8 +7,8 @@ import seedrandom from "seedrandom";
 import { toast } from "sonner";
 import MovieLink from "@/components/movie-link.tsx";
 import Toolbar from "@/components/toolbar.tsx";
+import type { MovieWithProvider } from "@/components/types.type.ts";
 import { Button } from "@/components/ui/button.tsx";
-import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
 const createAnimationValues = (id: number) => {
@@ -23,7 +23,7 @@ const createAnimationValues = (id: number) => {
   };
 };
 
-export default function WatchList({ data }: { data: Movie[] }) {
+export default function WatchList({ data }: { data: MovieWithProvider[] }) {
   const [movies, setMovies] = useState(
     data.map((movie) => ({
       ...movie,
@@ -131,7 +131,11 @@ export default function WatchList({ data }: { data: Movie[] }) {
                 draggable={false}
                 unoptimized
                 disabled={dragging}
-                className={cn(rounded(width), "w-full")}
+                className={cn(
+                  rounded(width),
+                  "w-full",
+                  movie.netflix && "border-red-500",
+                )}
               />
             </motion.div>
           ))}
