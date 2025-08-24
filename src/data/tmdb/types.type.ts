@@ -77,3 +77,9 @@ export interface MovieWatchProviders {
     jp: WatchProviders;
   };
 }
+
+export interface Region {
+  iso31661: string;
+  englishName: string;
+  nativeName: string;
+}
