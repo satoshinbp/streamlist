@@ -20,11 +20,20 @@ import { cn } from "@/lib/utils.ts";
 
 export default function RegionCombobox({
   regions,
+  onChange,
 }: {
   regions: { label: string; value: string }[];
+  onChange?: (value: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
+
+  const handleSelect = (selectedValue: string) => {
+    const newValue = selectedValue === value ? "" : selectedValue;
+    onChange?.(newValue);
+    setValue(newValue);
+    setOpen(false);
+  };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -51,10 +60,7 @@ export default function RegionCombobox({
                 <CommandItem
                   key={region.value}
                   value={region.value}
-                  onSelect={(currentValue) => {
-                    setValue(currentValue === value ? "" : currentValue);
-                    setOpen(false);
-                  }}
+                  onSelect={handleSelect}
                 >
                   {region.label}
                   <Check
