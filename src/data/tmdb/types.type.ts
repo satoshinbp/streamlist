@@ -72,10 +72,7 @@ export interface WatchProviders {
 
 export interface MovieWatchProviders {
   id: number;
-  results: {
-    ca: WatchProviders;
-    jp: WatchProviders;
-  };
+  results: Record<string, WatchProviders>;
 }
 
 export interface Region {

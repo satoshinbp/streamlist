@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
 import {
@@ -16,17 +16,34 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover.tsx";
+import type { Region } from "@/data/tmdb/types.type";
 import { cn } from "@/lib/utils.ts";
 
 export default function RegionCombobox({
-  regions,
   onChange,
 }: {
-  regions: { label: string; value: string }[];
   onChange?: (value: string) => void;
 }) {
+  const [regions, setRegions] = useState<Region[]>([]);
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
+
+  const options = regions.map((region) => ({
+    value: region.iso31661,
+    label: region.englishName,
+  }));
+
+  useEffect(() => {
+    const fetchRegions = async () => {
+      const res = await fetch("/api/watch/providers/regions", {
+        method: "GET",
+      });
+      const data = (await res.json()) as { results: Region[] };
+      setRegions(data.results);
+    };
+
+    void fetchRegions();
+  }, []);
 
   const handleSelect = (selectedValue: string) => {
     const newValue = selectedValue === value ? "" : selectedValue;
@@ -45,7 +62,7 @@ export default function RegionCombobox({
           className="w-[200px] justify-between"
         >
           {value
-            ? regions.find((region) => region.value === value)?.label
+            ? options.find((region) => region.value === value)?.label
             : "Select region..."}
           <ChevronsUpDown className="opacity-50" />
         </Button>
@@ -56,7 +73,7 @@ export default function RegionCombobox({
           <CommandList>
             <CommandEmpty>No framework found.</CommandEmpty>
             <CommandGroup>
-              {regions.map((region) => (
+              {options.map((region) => (
                 <CommandItem
                   key={region.value}
                   value={region.value}
