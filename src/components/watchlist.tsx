@@ -7,9 +7,11 @@ import seedrandom from "seedrandom";
 import { toast } from "sonner";
 import MovieLink from "@/components/movie-link.tsx";
 import Toolbar from "@/components/toolbar.tsx";
-import type { MovieWithProvider } from "@/components/types.type.ts";
 import { Button } from "@/components/ui/button.tsx";
+import type { Movie, WatchProviders } from "@/data/tmdb/types.type";
 import { cn } from "@/lib/utils.ts";
+
+const NETFLIX_ID = 8;
 
 const createAnimationValues = (id: number) => {
   const rng = seedrandom(id.toString());
@@ -23,7 +25,11 @@ const createAnimationValues = (id: number) => {
   };
 };
 
-export default function WatchList({ data }: { data: MovieWithProvider[] }) {
+export default function WatchList({
+  data,
+}: {
+  data: (Movie & { providers: WatchProviders | null })[];
+}) {
   const [movies, setMovies] = useState(
     data.map((movie) => ({
       ...movie,
@@ -35,6 +41,24 @@ export default function WatchList({ data }: { data: MovieWithProvider[] }) {
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const sortedMovies = movies.sort((a, b) => {
+    const [sortBy, sortDir] = sort.split(".");
+    const dir = sortDir === "asc" ? 1 : -1;
+
+    if (sortBy === "releaseDate") {
+      const aDate = new Date(a[sortBy]);
+      const bDate = new Date(b[sortBy]);
+
+      return dir * (aDate.getTime() - bDate.getTime());
+    }
+
+    if (sortBy === "popularity") {
+      return dir * (a.popularity - b.popularity);
+    }
+
+    return 0;
+  });
 
   const handleDelete = (id: number) => {
     toast.promise(
@@ -67,78 +91,62 @@ export default function WatchList({ data }: { data: MovieWithProvider[] }) {
       />
 
       <div className={cn("grid", colNum(width), gap(width))}>
-        {movies
-          .sort((a, b) => {
-            const [sortBy, sortDir] = sort.split(".");
-            const dir = sortDir === "asc" ? 1 : -1;
+        {sortedMovies.map((movie) => (
+          <motion.div
+            key={movie.id}
+            drag
+            dragSnapToOrigin
+            initial={{
+              y: -100,
+              opacity: 0,
+              scale: movie.animate.scale,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+              scale: 1,
+            }}
+            transition={{
+              type: "spring",
+              stiffness: movie.animate.stiffness,
+              damping: movie.animate.damping,
+              bounce: movie.animate.bounce,
+              delay: movie.animate.delay,
+            }}
+            onDrag={({ clientX, clientY }: PointerEvent) => {
+              if (!buttonRef.current) return;
 
-            if (sortBy === "releaseDate") {
-              return (
-                dir *
-                (new Date(a[sortBy]).getTime() - new Date(b[sortBy]).getTime())
+              const buttonRect = buttonRef.current.getBoundingClientRect();
+              setOverButton(
+                clientX >= buttonRect.left &&
+                  clientX <= buttonRect.right &&
+                  clientY >= buttonRect.top &&
+                  clientY <= buttonRect.bottom,
               );
-            }
-
-            if (sortBy === "popularity") {
-              return dir * (a.popularity - b.popularity);
-            }
-
-            return 0;
-          })
-          .map((movie) => (
-            <motion.div
-              key={movie.id}
-              drag
-              dragSnapToOrigin
-              initial={{
-                y: -100,
-                opacity: 0,
-                scale: movie.animate.scale,
-              }}
-              animate={{
-                y: 0,
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: movie.animate.stiffness,
-                damping: movie.animate.damping,
-                bounce: movie.animate.bounce,
-                delay: movie.animate.delay,
-              }}
-              onDrag={({ clientX, clientY }: PointerEvent) => {
-                if (!buttonRef.current) return;
-
-                const buttonRect = buttonRef.current.getBoundingClientRect();
-                setOverButton(
-                  clientX >= buttonRect.left &&
-                    clientX <= buttonRect.right &&
-                    clientY >= buttonRect.top &&
-                    clientY <= buttonRect.bottom,
-                );
-              }}
-              onDragStart={() => setDragging(true)}
-              onDragEnd={() => {
-                if (overButton) {
-                  handleDelete(movie.id);
-                }
-                setDragging(false);
-              }}
-            >
-              <MovieLink
-                movie={movie}
-                draggable={false}
-                unoptimized
-                disabled={dragging}
-                className={cn(
-                  rounded(width),
-                  "w-full",
-                  movie.netflix && "border-red-500",
-                )}
-              />
-            </motion.div>
-          ))}
+            }}
+            onDragStart={() => setDragging(true)}
+            onDragEnd={() => {
+              if (overButton) {
+                handleDelete(movie.id);
+              }
+              setDragging(false);
+            }}
+          >
+            <MovieLink
+              movie={movie}
+              draggable={false}
+              unoptimized
+              disabled={dragging}
+              className={cn(
+                rounded(width),
+                "w-full",
+                (movie.providers?.flatrate ?? [])
+                  .map(({ providerId }) => providerId)
+                  .includes(NETFLIX_ID) && "border-red-500",
+              )}
+            />
+          </motion.div>
+        ))}
       </div>
 
       {dragging && (

@@ -20,13 +20,15 @@ import type { Region } from "@/data/tmdb/types.type";
 import { cn } from "@/lib/utils.ts";
 
 export default function RegionCombobox({
+  defaultValue,
   onChange,
 }: {
+  defaultValue?: string;
   onChange?: (value: string) => void;
 }) {
   const [regions, setRegions] = useState<Region[]>([]);
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(defaultValue);
 
   const options = regions.map((region) => ({
     value: region.iso31661,
