@@ -1,6 +1,7 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import MoviePoster from "@/components/movie-poster.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -25,6 +26,8 @@ export default function MovieSummaryCard({
     inWatchlist?: boolean;
   };
 }) {
+  const [inWatchlist, setInWatchlist] = useState(movie.inWatchlist);
+
   const addToWatchlist = () => {
     toast.promise(
       fetch("/api/watchlist/add", {
@@ -33,8 +36,30 @@ export default function MovieSummaryCard({
       }),
       {
         loading: "Adding to watchlist...",
-        success: "Added to watchlist!",
+        success: () => {
+          setInWatchlist(true);
+
+          return "Added to watchlist!";
+        },
         error: "Failed to add to watchlist.",
+      },
+    );
+  };
+
+  const removeFromWatchlist = () => {
+    toast.promise(
+      fetch("/api/watchlist/remove", {
+        method: "POST",
+        body: JSON.stringify({ id: movie.id }),
+      }),
+      {
+        loading: "Removing from watchlist...",
+        success: () => {
+          setInWatchlist(false);
+
+          return "Removed from watchlist!";
+        },
+        error: "Failed to remove from watchlist",
       },
     );
   };
@@ -53,8 +78,17 @@ export default function MovieSummaryCard({
               {formatDisplayDate(movie.releaseDate)}
             </p>
           )}
-          {!movie.inWatchlist && (
-            <CardAction>
+          <CardAction>
+            {inWatchlist ? (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={removeFromWatchlist}
+                title="Remove from Watchlist"
+              >
+                <Minus />
+              </Button>
+            ) : (
               <Button
                 variant="ghost"
                 size="icon"
@@ -63,8 +97,8 @@ export default function MovieSummaryCard({
               >
                 <Plus />
               </Button>
-            </CardAction>
-          )}
+            )}
+          </CardAction>
         </CardHeader>
         <CardContent>{truncateText(movie.overview, 300)}</CardContent>
       </div>
