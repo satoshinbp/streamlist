@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import MoviePoster from "@/components/movie-poster.tsx";
@@ -66,13 +67,17 @@ export default function MovieSummaryCard({
 
   return (
     <Card className="p-0 flex flex-row gap-0">
-      <MoviePoster
-        movie={movie}
-        className="rounded-l-xl border-none w-[144px]"
-      />
+      <Link href={`/movies/${movie.id}`}>
+        <MoviePoster
+          movie={movie}
+          className="rounded-l-xl border-none w-[144px]"
+        />
+      </Link>
       <div className="py-4 flex flex-col justify-between w-full">
         <CardHeader>
-          <h4>{movie.title}</h4>
+          <Link href={`/movies/${movie.id}`}>
+            <h4>{movie.title}</h4>
+          </Link>
           {movie.releaseDate && (
             <p className="text-subtitle">
               {formatDisplayDate(movie.releaseDate)}
