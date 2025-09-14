@@ -15,11 +15,21 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip.tsx";
-import type { Movie } from "@/data/tmdb/types.type.ts";
 import { formatDisplayDate } from "@/lib/date.ts";
 import { truncateText } from "@/lib/text.ts";
 
-export default function MovieSummaryCard({ movie }: { movie: Movie }) {
+export default function MovieSummaryCard({
+  movie,
+}: {
+  movie: {
+    id: number;
+    title: string;
+    overview: string;
+    posterPath: string | null;
+    releaseDate?: string;
+    inWatchlist?: boolean;
+  };
+}) {
   const addToWatchlist = () => {
     toast.promise(
       fetch("/api/watchlist/add", {
@@ -48,18 +58,20 @@ export default function MovieSummaryCard({ movie }: { movie: Movie }) {
               {formatDisplayDate(movie.releaseDate)}
             </p>
           )}
-          <CardAction>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" onClick={addToWatchlist}>
-                  <Plus />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Add to Watchlist</p>
-              </TooltipContent>
-            </Tooltip>
-          </CardAction>
+          {!movie.inWatchlist && (
+            <CardAction>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" onClick={addToWatchlist}>
+                    <Plus />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Add to Watchlist</p>
+                </TooltipContent>
+              </Tooltip>
+            </CardAction>
+          )}
         </CardHeader>
         <CardContent>{truncateText(movie.overview, 300)}</CardContent>
       </div>
