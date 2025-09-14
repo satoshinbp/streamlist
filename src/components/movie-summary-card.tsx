@@ -10,11 +10,6 @@ import {
   CardContent,
   CardHeader,
 } from "@/components/ui/card.tsx";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip.tsx";
 import { formatDisplayDate } from "@/lib/date.ts";
 import { truncateText } from "@/lib/text.ts";
 
@@ -60,16 +55,14 @@ export default function MovieSummaryCard({
           )}
           {!movie.inWatchlist && (
             <CardAction>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button variant="ghost" size="icon" onClick={addToWatchlist}>
-                    <Plus />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Add to Watchlist</p>
-                </TooltipContent>
-              </Tooltip>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={addToWatchlist}
+                title="Add to Watchlist"
+              >
+                <Plus />
+              </Button>
             </CardAction>
           )}
         </CardHeader>
