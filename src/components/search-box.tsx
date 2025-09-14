@@ -10,9 +10,11 @@ import { cn } from "@/lib/utils.ts";
 
 export default function SearchBox({
   initialValue = "",
+  onChange,
   className,
 }: {
   initialValue?: string;
+  onChange: (value: string) => void;
   className?: string;
 }) {
   const router = useRouter();
@@ -21,12 +23,7 @@ export default function SearchBox({
 
   useEffect(() => {
     const query = debouncedSearch.trim();
-
-    if (query) {
-      router.push(`/search?query=${encodeURIComponent(query)}`);
-    } else {
-      router.push("/search");
-    }
+    onChange(query);
   }, [router, debouncedSearch]);
 
   return (
