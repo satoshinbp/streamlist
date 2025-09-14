@@ -14,6 +14,9 @@ export default function SearchLayout(props: Props) {
   const searchParams = useSearchParams();
   const query = searchParams.get("query") || "";
 
+  const segments = pathname.split("/");
+  const currentTab = segments[segments.length - 1];
+
   const handleSearch = (query: string) => {
     router.push(query ? `${pathname}?query=${query}` : pathname);
   };
@@ -26,7 +29,7 @@ export default function SearchLayout(props: Props) {
   return (
     <div className="flex flex-col gap-2">
       <SearchBox initialValue={query} onChange={handleSearch} />
-      <Tabs defaultValue="movies" onValueChange={handleTabValueChange}>
+      <Tabs value={currentTab} onValueChange={handleTabValueChange}>
         <TabsList>
           <TabsTrigger value="movies">Movies</TabsTrigger>
           <TabsTrigger value="people">People</TabsTrigger>
