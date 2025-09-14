@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
-import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
 
 export interface MoviePosterProps {
-  movie: Movie;
+  movie: { posterPath: string | null; title: string };
   draggable?: boolean;
   unoptimized?: boolean;
   ref?: React.Ref<HTMLDivElement>;
