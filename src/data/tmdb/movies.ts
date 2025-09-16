@@ -1,12 +1,12 @@
 import tmdb from "@/data/tmdb/fetcher.ts";
 import type {
-  MovieDetail,
+  MovieDetails,
   MovieWatchProviders,
 } from "@/data/tmdb/types.type.ts";
 
 const BASE_PATH = "/movie/";
 
-const getDetails = async (movie_id: string): Promise<MovieDetail> => {
+const getDetails = async (movie_id: string): Promise<MovieDetails> => {
   return await tmdb.get(`${BASE_PATH}/${movie_id}`);
 };
 

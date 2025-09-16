@@ -15,7 +15,7 @@ export interface Movie {
   voteCount: number;
 }
 
-export type MovieDetail = Omit<Movie, "genreIds"> & {
+export type MovieDetails = Omit<Movie, "genreIds"> & {
   belongsToCollection: string | null;
   budget: number;
   genres: { id: number; name: string }[];
@@ -55,6 +55,16 @@ export interface Person {
     mediaType: string;
   })[];
 }
+
+export type PersonDetails = Omit<Person, "originalName" | "knownFor"> & {
+  alsoKnownAs: string[];
+  biography: string;
+  birthday: string;
+  deathday: string;
+  homepage: string;
+  imdbId: string;
+  placeOfBirth: string;
+};
 
 export interface WatchProvider {
   logPath: string;
