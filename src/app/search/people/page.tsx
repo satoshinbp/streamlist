@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Profile from "@/components/profile.tsx";
 import tmdb from "@/data/tmdb/index.ts";
 
@@ -14,7 +15,11 @@ export default async function SearchPage(props: Props) {
     <>
       {people.length > 0
         ? people.map((person) => (
-            <div className="flex items-center gap-4" key={person.id}>
+            <Link
+              href={`/people/${person.id}`}
+              className="flex items-center gap-4"
+              key={person.id}
+            >
               <Profile person={person} className="size-12" />
               <div>
                 <h4>{person.name}</h4>
@@ -26,7 +31,7 @@ export default async function SearchPage(props: Props) {
                   </span>
                 </p>
               </div>
-            </div>
+            </Link>
           ))
         : "There are no movies that matched your query."}
     </>

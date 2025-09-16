@@ -1,29 +1,33 @@
-import MoviePoster from "@/components/movie-poster.tsx";
+import Profile from "@/components/profile.tsx";
 import tmdb from "@/data/tmdb/index.ts";
 
 export default async function MoviePage({
   params,
 }: {
-  params: Promise<{ movieId: string }>;
+  params: Promise<{ personId: string }>;
 }) {
-  const { movieId } = await params;
-  const movie = await tmdb.movies.getDetails(movieId);
+  const { personId } = await params;
+  const person = await tmdb.people.getDetails(personId);
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-col items-center text-center gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-        <div className="flex flex-col items-center text-center gap-1 sm:flex-row sm:items-baseline sm:gap-2">
-          <h1>{movie.title}</h1>
-          {movie.title !== movie.originalTitle && (
-            <p className="text-subtitle">{movie.originalTitle}</p>
-          )}
+      <div className="flex flex-col items-center gap-1 sm:flex-row sm:justify-between sm:gap-2">
+        <div className="flex flex-col items-center gap-1 sm:flex-row sm:justify-between sm:gap-2">
+          <Profile person={person} className="size-24" />
+          <div className="text-center sm:text-left">
+            <h1>{person.name}</h1>
+            <p className="text-subtitle">{person.knownForDepartment}</p>
+          </div>
         </div>
-        <p>{movie.releaseDate}</p>
+
+        <div className="text-center sm:text-right">
+          <p>{person.placeOfBirth}</p>
+          <p>{`${person.birthday}${person.deathday && `/${person.deathday}`}`}</p>
+        </div>
       </div>
-      <p className="italic font-semibold">{movie.tagline}</p>
+
       <div className="flex flex-col sm:flex-row gap-4">
-        <MoviePoster movie={movie} className="flex-1" />
-        <p className="flex-3">{movie.overview}</p>
+        <p className="flex-3">{person.biography}</p>
       </div>
     </div>
   );
