@@ -41,9 +41,8 @@ export default function MovieSummaryCard({
 
   const addToWatchlist = () => {
     toast.promise(
-      fetch("/api/watchlist/add", {
+      fetch(`/api/watchlist/${movie.id}`, {
         method: "POST",
-        body: JSON.stringify({ id: movie.id }),
       }),
       {
         loading: "Adding to watchlist...",
@@ -59,9 +58,8 @@ export default function MovieSummaryCard({
 
   const removeFromWatchlist = () => {
     toast.promise(
-      fetch("/api/watchlist/remove", {
-        method: "POST",
-        body: JSON.stringify({ id: movie.id }),
+      fetch(`/api/watchlist/${movie.id}`, {
+        method: "DELETE",
       }),
       {
         loading: "Removing from watchlist...",

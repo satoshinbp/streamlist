@@ -5,8 +5,12 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import type { MoviePosterProps } from "@/components/movie-poster.tsx";
 import MoviePoster from "@/components/movie-poster.tsx";
-import type { Movie } from "@/data/tmdb/types.type.ts";
 import { cn } from "@/lib/utils.ts";
+
+export interface MovieLinkProps extends MoviePosterProps {
+  disabled?: boolean;
+  movie: { id: number; title: string } & MoviePosterProps["movie"];
+}
 
 export default function MovieLink({
   movie,
@@ -14,10 +18,7 @@ export default function MovieLink({
   disabled = false,
   className,
   ...props
-}: {
-  movie: Movie;
-  disabled?: boolean;
-} & MoviePosterProps) {
+}: MovieLinkProps) {
   const [hovered, setHovered] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

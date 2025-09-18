@@ -5,10 +5,11 @@ import { XIcon } from "lucide-react";
 import { motion } from "motion/react";
 import seedrandom from "seedrandom";
 import { toast } from "sonner";
+import type { MovieLinkProps } from "@/components/movie-link.tsx";
 import MovieLink from "@/components/movie-link.tsx";
 import Toolbar from "@/components/toolbar.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import type { Movie, WatchProviders } from "@/data/tmdb/types.type";
+import type { WatchProviders } from "@/data/tmdb/types.type";
 import { cn } from "@/lib/utils.ts";
 
 const NETFLIX_ID = 8;
@@ -28,7 +29,11 @@ const createAnimationValues = (id: number) => {
 export default function WatchList({
   data,
 }: {
-  data: (Movie & { providers: WatchProviders | null })[];
+  data: (MovieLinkProps["movie"] & {
+    releaseDate: string;
+    popularity: number;
+    providers: WatchProviders | null;
+  })[];
 }) {
   const [movies, setMovies] = useState(
     data.map((movie) => ({
@@ -62,9 +67,8 @@ export default function WatchList({
 
   const handleDelete = (id: number) => {
     toast.promise(
-      fetch("/api/watchlist/remove", {
-        method: "POST",
-        body: JSON.stringify({ id }),
+      fetch(`/api/watchlist/${id}`, {
+        method: "DELETE",
       }),
       {
         loading: "Removing movie from watchlist...",

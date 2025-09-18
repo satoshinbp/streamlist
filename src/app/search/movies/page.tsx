@@ -21,5 +21,5 @@ export default async function SearchPage(props: Props) {
 }
 
 function MovieCardWrapper({ movie }: Omit<MovieSummaryCardProps, "watchlist">) {
-  return <MovieCard movie={{ ...movie, watchlist: true }} />;
+  return <MovieCard movie={{ ...movie, watchlist: false }} />;
 }

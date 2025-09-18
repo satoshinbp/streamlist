@@ -1,14 +1,13 @@
 import Watchlist from "@/components/watchlist.tsx";
 import tmdb from "@/data/tmdb/index.ts";
-import type { Movie } from "@/data/tmdb/types.type.ts";
-import { fetchAllData } from "@/lib/hooks/server.ts";
+import { getWatchlist } from "@/data/watchlist.ts";
 
 export default async function WatchlistPage({
   params,
 }: {
   params: Promise<{ region: string }>;
 }) {
-  const movies = await fetchAllData<Movie>(tmdb.account.fetchWatchlist);
+  const movies = await getWatchlist();
 
   const { region } = await params;
   const providers = await Promise.all(
