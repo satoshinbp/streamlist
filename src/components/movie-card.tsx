@@ -15,6 +15,16 @@ import {
 import { formatDisplayDate } from "@/lib/date.ts";
 import { truncateText } from "@/lib/text.ts";
 
+export interface MovieSummaryCardProps {
+  movie: {
+    id: number;
+    title: string;
+    overview: string;
+    posterPath: string | null;
+    releaseDate?: string;
+    watchlist?: boolean;
+  };
+}
 export default function MovieSummaryCard({
   movie,
 }: {
@@ -24,10 +34,10 @@ export default function MovieSummaryCard({
     overview: string;
     posterPath: string | null;
     releaseDate?: string;
-    inWatchlist?: boolean;
+    watchlist?: boolean;
   };
 }) {
-  const [inWatchlist, setInWatchlist] = useState(movie.inWatchlist);
+  const [watchlist, setWatchlist] = useState(movie.watchlist);
 
   const addToWatchlist = () => {
     toast.promise(
@@ -38,7 +48,7 @@ export default function MovieSummaryCard({
       {
         loading: "Adding to watchlist...",
         success: () => {
-          setInWatchlist(true);
+          setWatchlist(true);
 
           return "Added to watchlist!";
         },
@@ -56,7 +66,7 @@ export default function MovieSummaryCard({
       {
         loading: "Removing from watchlist...",
         success: () => {
-          setInWatchlist(false);
+          setWatchlist(false);
 
           return "Removed from watchlist!";
         },
@@ -84,7 +94,7 @@ export default function MovieSummaryCard({
             </p>
           )}
           <CardAction>
-            {inWatchlist ? (
+            {watchlist ? (
               <Button
                 variant="ghost"
                 size="icon"
