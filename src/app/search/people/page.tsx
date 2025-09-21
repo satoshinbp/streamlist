@@ -8,7 +8,12 @@ type Props = Readonly<{
 
 export default async function SearchPage(props: Props) {
   const searchParams = await props.searchParams;
-  const query = searchParams.query ?? "";
+  const query = searchParams.query;
+
+  if (!query) {
+    return "Please provide a search query.";
+  }
+
   const { results: people } = await tmdb.search.person({ query });
 
   return (
