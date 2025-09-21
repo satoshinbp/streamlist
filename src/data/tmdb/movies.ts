@@ -6,10 +6,10 @@ import type {
 
 const BASE_PATH = "/movie/";
 
-const getDetails = async (movie_id: number): Promise<MovieDetails> => {
+const details = async (movie_id: number): Promise<MovieDetails> => {
   return await tmdb.get<MovieDetails>(`${BASE_PATH}/${movie_id}`);
 };
-const getWatchProviders = async (
+const watchProviders = async (
   movie_id: number,
 ): Promise<MovieWatchProviders> => {
   return await tmdb.get<MovieWatchProviders>(
@@ -17,4 +17,4 @@ const getWatchProviders = async (
   );
 };
 
-export default { getDetails, getWatchProviders };
+export default { details, watchProviders };

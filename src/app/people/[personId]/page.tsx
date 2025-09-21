@@ -7,7 +7,7 @@ export default async function MoviePage({
   params: Promise<{ personId: string }>;
 }) {
   const { personId } = await params;
-  const person = await tmdb.people.getDetails(personId);
+  const person = await tmdb.people.details(personId);
 
   return (
     <div className="space-y-2">

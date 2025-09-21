@@ -1,10 +1,10 @@
 import tmdb from "@/data/tmdb/fetcher.ts";
 import type { Movie } from "@/data/tmdb/types.type";
 
-const fetchMovies = async (
+const movies = async (
   timeWindow: "day" | "week",
 ): Promise<{
   results: Movie[];
 }> => await tmdb.get(`/trending/movie/${timeWindow}`);
 
-export default { fetchMovies };
+export default { movies };

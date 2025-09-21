@@ -3,7 +3,7 @@ import type { Movie, Person } from "@/data/tmdb/types.type.ts";
 
 const BASE_URL = "/search";
 
-export const movie = async (params: {
+const movie = async (params: {
   query: string;
   includeAdult?: boolean;
   language?: string;
@@ -19,7 +19,7 @@ export const movie = async (params: {
   return await tmdb.get(`${BASE_URL}/movie`, params);
 };
 
-export const person = async (params: {
+const person = async (params: {
   query: string;
   includeAdult?: boolean;
   language?: string;

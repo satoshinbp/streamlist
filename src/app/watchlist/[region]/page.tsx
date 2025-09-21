@@ -11,8 +11,8 @@ export default async function WatchlistPage({
   const ids = await getWatchlist();
   const movies = await Promise.all(
     ids.map(async (id) => {
-      const details = await tmdb.movies.getDetails(id);
-      const { results: providers } = await tmdb.movies.getWatchProviders(id);
+      const details = await tmdb.movies.details(id);
+      const { results: providers } = await tmdb.movies.watchProviders(id);
 
       return {
         ...details,
