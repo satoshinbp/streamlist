@@ -9,7 +9,6 @@ const BASE_PATH = "/movie/";
 const getDetails = async (movie_id: number): Promise<MovieDetails> => {
   return await tmdb.get<MovieDetails>(`${BASE_PATH}/${movie_id}`);
 };
-
 const getWatchProviders = async (
   movie_id: number,
 ): Promise<MovieWatchProviders> => {

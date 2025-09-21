@@ -4,7 +4,7 @@ import tmdb from "@/data/tmdb/index.ts";
 export default async function MoviePage({
   params,
 }: {
-  params: Promise<{ movieId: string }>;
+  params: Promise<{ movieId: number }>;
 }) {
   const { movieId } = await params;
   const movie = await tmdb.movies.getDetails(movieId);

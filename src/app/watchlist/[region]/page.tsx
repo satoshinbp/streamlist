@@ -7,23 +7,19 @@ export default async function WatchlistPage({
 }: {
   params: Promise<{ region: string }>;
 }) {
-  const movies = await getWatchlist();
-
   const { region } = await params;
-  const providers = await Promise.all(
-    movies.map(async (movie) => {
-      const { results } = await tmdb.movies.getWatchProviders(movie.id);
+  const ids = await getWatchlist();
+  const movies = await Promise.all(
+    ids.map(async (id) => {
+      const details = await tmdb.movies.getDetails(id);
+      const { results: providers } = await tmdb.movies.getWatchProviders(id);
 
-      return region in results ? results[region] : null;
+      return {
+        ...details,
+        providers: region in providers ? providers[region] : null,
+      };
     }),
   );
 
-  return (
-    <Watchlist
-      data={movies.map((movie, i) => ({
-        ...movie,
-        providers: providers[i],
-      }))}
-    />
-  );
+  return <Watchlist data={movies} />;
 }
