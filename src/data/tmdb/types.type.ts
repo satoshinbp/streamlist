@@ -66,6 +66,22 @@ export type PersonDetails = Omit<Person, "originalName" | "knownFor"> & {
   placeOfBirth: string;
 };
 
+export interface MovieCredits {
+  id: number;
+  cast: (Omit<Person, "knownFor"> & {
+    castId: number;
+    character: string;
+    creditId: string;
+    order: number;
+  })[];
+  crew: (Omit<Person, "knownFor"> & {
+    order: number;
+    creditId: string;
+    department: string;
+    job: string;
+  })[];
+}
+
 export interface WatchProvider {
   logPath: string;
   providerId: number;

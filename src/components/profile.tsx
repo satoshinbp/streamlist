@@ -4,13 +4,12 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar.tsx";
-import type { Person } from "@/data/tmdb/types.type.ts";
 
 export default function Profile({
   person,
   className,
 }: {
-  person: Person;
+  person: { name: string; profilePath: string };
   className?: string;
 }) {
   return (
@@ -18,6 +17,7 @@ export default function Profile({
       <AvatarImage
         src={`https://image.tmdb.org/t/p/w500/${person.profilePath}`}
         alt={`Profile of ${person.name}`}
+        title={person.name}
         className="object-cover"
       />
       <AvatarFallback>
