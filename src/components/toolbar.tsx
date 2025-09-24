@@ -11,7 +11,6 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
-import { cn } from "@/lib/utils.ts";
 
 const sortingOptions = [
   {
@@ -74,26 +73,8 @@ export default function Toolbar({
   };
 }) {
   return (
-    <ToolbarPrimitive.Root
-      className={cn(
-        "w-full min-w-max rounded-md bg-card border px-3 py-2 flex flex-col gap-2",
-        "sm:flex-row sm:items-center sm:justify-between",
-      )}
-    >
-      <div className={cn("flex flex-col gap-2", "sm:flex-row sm:items-center")}>
-        <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
-          <SelectTrigger className="w-full sm:w-[180px]">
-            <SelectValue placeholder="Theme" />
-          </SelectTrigger>
-          <SelectContent>
-            {sortingOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
+    <ToolbarPrimitive.Root className="w-full min-w-max rounded-md bg-card border px-3 py-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <Select
           onValueChange={watchProvider.onSelect}
           defaultValue={watchProvider.value}
@@ -113,22 +94,40 @@ export default function Toolbar({
         <RegionCombobox
           defaultValue={region.value}
           onChange={region.onSelect}
+          className="w-full sm:w-[180px]"
         />
       </div>
 
-      <div className="w-full sm:w-[150px] flex items-center gap-2">
-        <FileIcon size={36} />
-        <Slider
-          value={[slider.value]}
-          min={slider.min}
-          max={slider.max}
-          onValueChange={([value]) => slider.onChange(value)}
-        />
-        <div className="grid grid-cols-2 grid-rows-2 gap-0.5">
-          <FileIcon size={12} />
-          <FileIcon size={12} />
-          <FileIcon size={12} />
-          <FileIcon size={12} />
+      <ToolbarPrimitive.Separator className="my-2.5 h-px bg-border" />
+
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
+          <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectValue placeholder="Theme" />
+          </SelectTrigger>
+          <SelectContent>
+            {sortingOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <div className="w-full sm:w-[180px] flex items-center gap-2">
+          <FileIcon size={36} />
+          <Slider
+            value={[slider.value]}
+            min={slider.min}
+            max={slider.max}
+            onValueChange={([value]) => slider.onChange(value)}
+          />
+          <div className="grid grid-cols-2 grid-rows-2 gap-0.5">
+            <FileIcon size={12} />
+            <FileIcon size={12} />
+            <FileIcon size={12} />
+            <FileIcon size={12} />
+          </div>
         </div>
       </div>
     </ToolbarPrimitive.Root>

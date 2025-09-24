@@ -22,9 +22,11 @@ import { cn } from "@/lib/utils.ts";
 export default function RegionCombobox({
   defaultValue,
   onChange,
+  className,
 }: {
   defaultValue?: string;
   onChange?: (value: string) => void;
+  className?: string;
 }) {
   const [regions, setRegions] = useState<Region[]>([]);
   const [open, setOpen] = useState(false);
@@ -61,7 +63,7 @@ export default function RegionCombobox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          className={cn("justify-between", className)}
         >
           {value
             ? options.find((region) => region.value === value)?.label
@@ -69,7 +71,7 @@ export default function RegionCombobox({
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
+      <PopoverContent className="p-0">
         <Command>
           <CommandInput placeholder="Search region..." className="h-9" />
           <CommandList>
