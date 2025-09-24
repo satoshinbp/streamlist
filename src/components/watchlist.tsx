@@ -9,7 +9,7 @@ import type { MovieLinkProps } from "@/components/movie-link.tsx";
 import MovieLink from "@/components/movie-link.tsx";
 import Toolbar from "@/components/toolbar.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import type { WatchProviders } from "@/data/tmdb/types.type";
+import type { Watch, WatchType } from "@/data/tmdb/types.type";
 import { cn } from "@/lib/utils.ts";
 
 const NETFLIX_ID = 8;
@@ -32,7 +32,7 @@ export default function WatchList({
   data: (MovieLinkProps["movie"] & {
     releaseDate: string;
     popularity: number;
-    providers: WatchProviders | null;
+    providers: Watch | null;
   })[];
 }) {
   const [movies, setMovies] = useState(
@@ -42,28 +42,40 @@ export default function WatchList({
     })),
   );
   const [sort, setSort] = useState("releaseDate.desc");
+  const [watchProvider, setWatchProvider] = useState(`flatrate.${NETFLIX_ID}`);
   const [width, setWidth] = useState(7);
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const sortedMovies = movies.sort((a, b) => {
-    const [sortBy, sortDir] = sort.split(".");
-    const dir = sortDir === "asc" ? 1 : -1;
+  const sortedMovies = movies
+    .sort((a, b) => {
+      const [sortBy, sortDir] = sort.split(".");
+      const dir = sortDir === "asc" ? 1 : -1;
 
-    if (sortBy === "releaseDate") {
-      const aDate = new Date(a[sortBy]);
-      const bDate = new Date(b[sortBy]);
+      if (sortBy === "releaseDate") {
+        const aDate = new Date(a[sortBy]);
+        const bDate = new Date(b[sortBy]);
 
-      return dir * (aDate.getTime() - bDate.getTime());
-    }
+        return dir * (aDate.getTime() - bDate.getTime());
+      }
 
-    if (sortBy === "popularity") {
-      return dir * (a.popularity - b.popularity);
-    }
+      if (sortBy === "popularity") {
+        return dir * (a.popularity - b.popularity);
+      }
 
-    return 0;
-  });
+      return 0;
+    })
+    .map((movie) => {
+      const [watch, provider] = watchProvider.split(".") as [WatchType, string];
+
+      return {
+        ...movie,
+        provided: (movie.providers?.[watch] ?? [])
+          .map(({ providerId }) => providerId)
+          .includes(Number(provider)),
+      };
+    });
 
   const handleDelete = (id: number) => {
     toast.promise(
@@ -86,6 +98,10 @@ export default function WatchList({
     <div className="relative flex flex-col gap-4 my-2">
       <Toolbar
         sort={{ value: sort, onSelect: (value) => setSort(value) }}
+        watchProvider={{
+          value: watchProvider,
+          onSelect: (value) => setWatchProvider(value),
+        }}
         slider={{
           value: width,
           onChange: (value) => setWidth(value),
@@ -144,9 +160,7 @@ export default function WatchList({
               className={cn(
                 rounded(width),
                 "w-full",
-                (movie.providers?.flatrate ?? [])
-                  .map(({ providerId }) => providerId)
-                  .includes(NETFLIX_ID) && "border-red-500",
+                movie.provided && "border-red-500",
               )}
             />
           </motion.div>

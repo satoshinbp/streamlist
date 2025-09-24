@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx";
 import { Slider } from "@/components/ui/slider.tsx";
+import { cn } from "@/lib/utils.ts";
 
 const sortingOptions = [
   {
@@ -30,11 +31,31 @@ const sortingOptions = [
   },
 ] as const;
 
+const watchProviderOptions = [
+  {
+    label: "NETFLIX",
+    value: "flatrate.8",
+  },
+  {
+    label: "Amazon Video (Rent)",
+    value: "rent.10",
+  },
+  {
+    label: "Amazon Video (Buy)",
+    value: "buy.10",
+  },
+] as const;
+
 export default function Toolbar({
   sort,
+  watchProvider,
   slider,
 }: {
   sort: {
+    value: string;
+    onSelect: (value: string) => void;
+  };
+  watchProvider: {
     value: string;
     onSelect: (value: string) => void;
   };
@@ -47,21 +68,44 @@ export default function Toolbar({
   };
 }) {
   return (
-    <ToolbarPrimitive.Root className="flex items-center justify-between w-full min-w-max rounded-md bg-card border px-3 py-2">
-      <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
-        <SelectTrigger className="w-[180px]">
-          <SelectValue placeholder="Theme" />
-        </SelectTrigger>
-        <SelectContent>
-          {sortingOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+    <ToolbarPrimitive.Root
+      className={cn(
+        "w-full min-w-max rounded-md bg-card border px-3 py-2 flex flex-col gap-2",
+        "sm:flex-row sm:items-center sm:justify-between",
+      )}
+    >
+      <div className={cn("flex flex-col gap-2", "sm:flex-row sm:items-center")}>
+        <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
+          <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectValue placeholder="Theme" />
+          </SelectTrigger>
+          <SelectContent>
+            {sortingOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-      <div className="w-[20%] flex items-center gap-2">
+        <Select
+          onValueChange={watchProvider.onSelect}
+          defaultValue={watchProvider.value}
+        >
+          <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectValue placeholder="Theme" />
+          </SelectTrigger>
+          <SelectContent>
+            {watchProviderOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="w-full sm:w-[150px] flex items-center gap-2">
         <FileIcon size={36} />
         <Slider
           value={[slider.value]}

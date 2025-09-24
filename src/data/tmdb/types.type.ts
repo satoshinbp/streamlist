@@ -82,23 +82,22 @@ export interface MovieCredits {
   })[];
 }
 
-export interface WatchProvider {
+export interface Provider {
   logPath: string;
   providerId: number;
   providerName: string;
   displayPriority: number;
 }
 
-export interface WatchProviders {
+export type WatchType = "flatrate" | "rent" | "buy";
+
+export type Watch = {
   link: string;
-  flatrate?: WatchProvider[];
-  rent?: WatchProvider[];
-  buy?: WatchProvider[];
-}
+} & Partial<Record<WatchType, Provider[]>>;
 
 export interface MovieWatchProviders {
   id: number;
-  results: Record<string, WatchProviders>;
+  results: Record<string, Watch>;
 }
 
 export interface Region {
