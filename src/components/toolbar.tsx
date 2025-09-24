@@ -44,6 +44,10 @@ const watchProviderOptions = [
     label: "Amazon Video (Buy)",
     value: "buy.10",
   },
+  {
+    label: "Criterion Channel",
+    value: "flatrate.258",
+  },
 ] as const;
 
 export default function Toolbar({
