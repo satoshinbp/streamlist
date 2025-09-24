@@ -2,6 +2,7 @@
 
 import * as ToolbarPrimitive from "@radix-ui/react-toolbar";
 import { FileIcon } from "lucide-react";
+import RegionCombobox from "@/components/combobox-region.tsx";
 import {
   Select,
   SelectContent,
@@ -49,6 +50,7 @@ const watchProviderOptions = [
 export default function Toolbar({
   sort,
   watchProvider,
+  region,
   slider,
 }: {
   sort: {
@@ -56,6 +58,10 @@ export default function Toolbar({
     onSelect: (value: string) => void;
   };
   watchProvider: {
+    value: string;
+    onSelect: (value: string) => void;
+  };
+  region: {
     value: string;
     onSelect: (value: string) => void;
   };
@@ -103,6 +109,11 @@ export default function Toolbar({
             ))}
           </SelectContent>
         </Select>
+
+        <RegionCombobox
+          defaultValue={region.value}
+          onChange={region.onSelect}
+        />
       </div>
 
       <div className="w-full sm:w-[150px] flex items-center gap-2">

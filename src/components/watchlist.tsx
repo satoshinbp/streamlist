@@ -32,7 +32,7 @@ export default function WatchList({
   data: (MovieLinkProps["movie"] & {
     releaseDate: string;
     popularity: number;
-    providers: Watch | null;
+    providers: Record<string, Watch>;
   })[];
 }) {
   const [movies, setMovies] = useState(
@@ -43,6 +43,7 @@ export default function WatchList({
   );
   const [sort, setSort] = useState("releaseDate.desc");
   const [watchProvider, setWatchProvider] = useState(`flatrate.${NETFLIX_ID}`);
+  const [region, setRegion] = useState("JP");
   const [width, setWidth] = useState(7);
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
@@ -71,7 +72,7 @@ export default function WatchList({
 
       return {
         ...movie,
-        provided: (movie.providers?.[watch] ?? [])
+        provided: (movie.providers[region.toLowerCase()]?.[watch] ?? [])
           .map(({ providerId }) => providerId)
           .includes(Number(provider)),
       };
@@ -101,6 +102,10 @@ export default function WatchList({
         watchProvider={{
           value: watchProvider,
           onSelect: (value) => setWatchProvider(value),
+        }}
+        region={{
+          value: region,
+          onSelect: (value) => setRegion(value),
         }}
         slider={{
           value: width,
