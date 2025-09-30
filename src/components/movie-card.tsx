@@ -25,18 +25,7 @@ export interface MovieSummaryCardProps {
     watchlist?: boolean;
   };
 }
-export default function MovieSummaryCard({
-  movie,
-}: {
-  movie: {
-    id: number;
-    title: string;
-    overview: string;
-    posterPath: string | null;
-    releaseDate?: string;
-    watchlist?: boolean;
-  };
-}) {
+export default function MovieSummaryCard({ movie }: MovieSummaryCardProps) {
   const [watchlist, setWatchlist] = useState(movie.watchlist);
 
   const addToWatchlist = () => {

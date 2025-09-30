@@ -1,7 +1,7 @@
 import tmdb from "@/data/tmdb/fetcher.ts";
 import type {
-  MovieCredits,
   MovieDetails,
+  MoviePersonCredits,
   MovieWatchProviders,
 } from "@/data/tmdb/types.type.ts";
 
@@ -11,8 +11,8 @@ const details = async (id: number): Promise<MovieDetails> => {
   return await tmdb.get<MovieDetails>(`${BASE_PATH}/${id}`);
 };
 
-const credits = async (id: number): Promise<MovieCredits> => {
-  return await tmdb.get<MovieCredits>(`${BASE_PATH}/${id}/credits`);
+const credits = async (id: number): Promise<MoviePersonCredits> => {
+  return await tmdb.get<MoviePersonCredits>(`${BASE_PATH}/${id}/credits`);
 };
 
 const watchProviders = async (id: number): Promise<MovieWatchProviders> => {

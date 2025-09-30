@@ -42,6 +42,20 @@ export type MovieDetails = Omit<Movie, "genreIds"> & {
   tagline: string;
 };
 
+export interface PersonMovieCredits {
+  id: number;
+  cast: (Movie & {
+    character: string;
+    creditId: string;
+    order: number;
+  })[];
+  crew: (Movie & {
+    creditId: string;
+    department: string;
+    job: string;
+  })[];
+}
+
 export interface Person {
   adult: boolean;
   gender: number;
@@ -66,7 +80,7 @@ export type PersonDetails = Omit<Person, "originalName" | "knownFor"> & {
   placeOfBirth: string;
 };
 
-export interface MovieCredits {
+export interface MoviePersonCredits {
   id: number;
   cast: (Omit<Person, "knownFor"> & {
     castId: number;

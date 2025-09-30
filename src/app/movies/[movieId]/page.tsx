@@ -27,10 +27,17 @@ export default async function MoviePage({
 
       <p className="italic font-semibold">{movie.tagline}</p>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-        {directors.length > 0 && (
-          <div className="flex items-center gap-3">
-            <p className="text-lg font-semibold">Director</p>
+      <div className="flex flex-row gap-4 items-start">
+        <MoviePoster movie={movie} className="hidden sm:block w-[144px]" />
+        <div className="flex-3">
+          <p>{movie.overview}</p>
+        </div>
+      </div>
+
+      {directors.length > 0 && (
+        <>
+          <h2>Directors</h2>
+          <div className="space-y-2">
             {directors.map((person) => (
               <div className="flex items-center gap-2" key={person.id}>
                 <Profile person={person} className="size-10 sm:size-12" />
@@ -38,11 +45,13 @@ export default async function MoviePage({
               </div>
             ))}
           </div>
-        )}
+        </>
+      )}
 
-        {screenplays.length > 0 && (
-          <div className="flex items-center gap-3">
-            <p className="text-lg font-semibold">Screenplay</p>
+      {screenplays.length > 0 && (
+        <>
+          <h2>Screenplay</h2>
+          <div className="space-y-2">
             {screenplays.map((person) => (
               <div className="flex items-center gap-2" key={person.id}>
                 <Profile person={person} className="size-10 sm:size-12" />
@@ -50,18 +59,11 @@ export default async function MoviePage({
               </div>
             ))}
           </div>
-        )}
-      </div>
-
-      <div className="flex flex-col sm:flex-row gap-4">
-        <MoviePoster movie={movie} className="flex-1" />
-        <div className="flex-3">
-          <p>{movie.overview}</p>
-        </div>
-      </div>
+        </>
+      )}
 
       <h2>Casts</h2>
-      <div className="space-y-2 sm:max-h-[400px] overflow-y-auto">
+      <div className="space-y-2">
         {credits.cast.map((person) => (
           <div key={person.id} className="flex items-center gap-2">
             <Profile
@@ -69,7 +71,7 @@ export default async function MoviePage({
               person={person}
               className="size-10 sm:size-12"
             />
-            {person.name} / {person.character}
+            {person.name} ({person.character})
           </div>
         ))}
       </div>
