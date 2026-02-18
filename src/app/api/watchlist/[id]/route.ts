@@ -3,8 +3,12 @@ import path from "path";
 
 const DB_PATH = path.join(process.cwd(), "src/data", "watchlist.json");
 
-export async function POST(_: Request, { params }: { params: { id: string } }) {
-  const id = Number(params.id);
+export async function POST(
+  _: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id: rawId } = await params;
+  const id = Number(rawId);
 
   try {
     const data = await fs.readFile(DB_PATH, "utf-8");
@@ -28,9 +32,10 @@ export async function POST(_: Request, { params }: { params: { id: string } }) {
 
 export async function DELETE(
   _: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const id = Number(params.id);
+  const { id: rawId } = await params;
+  const id = Number(rawId);
 
   try {
     const data = await fs.readFile(DB_PATH, "utf-8");
