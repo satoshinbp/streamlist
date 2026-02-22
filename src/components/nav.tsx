@@ -6,13 +6,10 @@ export default function Nav() {
     <nav className="flex items-center justify-between">
       <ul className="flex items-center gap-4 font-semibold">
         <li>
-          <Link href="/">Home</Link>
+          <Link href="/">Watchlist</Link>
         </li>
         <li>
           <Link href="/search">Search</Link>
-        </li>
-        <li>
-          <Link href="/watchlist">Watchlist</Link>
         </li>
       </ul>
       <ThemeToggleSwitch />

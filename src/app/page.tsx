@@ -1,29 +1,27 @@
-import TrendingMoviesThisWeek from "@/components/trending-movies-this-week.tsx";
-import TrendingMoviesToday from "@/components/trending-movies-today.tsx";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs.tsx";
+import Watchlist from "@/components/watchlist.tsx";
+import tmdb from "@/data/tmdb/index.ts";
+import { getWatchlist } from "@/data/watchlist.ts";
 
-export default function Home() {
+export default async function Home() {
+  const ids = await getWatchlist();
+  const movies = await Promise.all(
+    ids.map(async (id) => {
+      const details = await tmdb.movies.details(id);
+      const { results: providers } = await tmdb.movies.watchProviders(id);
+
+      return {
+        ...details,
+        providers,
+      };
+    }),
+  );
+
   return (
-    <div className="flex flex-col gap-4">
-      <h1>Trending</h1>
-
-      <Tabs defaultValue="day">
-        <TabsList>
-          <TabsTrigger value="day">Today</TabsTrigger>
-          <TabsTrigger value="week">This Week</TabsTrigger>
-        </TabsList>
-        <TabsContent value="day">
-          <TrendingMoviesToday />
-        </TabsContent>
-        <TabsContent value="week">
-          <TrendingMoviesThisWeek />
-        </TabsContent>
-      </Tabs>
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h1>Watchlist</h1>
+      </div>
+      <Watchlist data={movies} />
     </div>
   );
 }
