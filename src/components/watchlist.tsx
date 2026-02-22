@@ -42,7 +42,8 @@ export default function WatchList({
     })),
   );
   const [sort, setSort] = useState("releaseDate.desc");
-  const [watchProvider, setWatchProvider] = useState(`flatrate.${NETFLIX_ID}`);
+  const [watchType, setWatchType] = useState("flatrate");
+  const [providerId, setProviderId] = useState(String(NETFLIX_ID));
   const [region, setRegion] = useState("JP");
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
@@ -67,13 +68,13 @@ export default function WatchList({
       return 0;
     })
     .map((movie) => {
-      const [watch, provider] = watchProvider.split(".") as [WatchType, string];
-
       return {
         ...movie,
-        provided: (movie.providers[region.toLowerCase()]?.[watch] ?? [])
-          .map(({ providerId }) => providerId)
-          .includes(Number(provider)),
+        provided: (
+          movie.providers[region.toLowerCase()]?.[watchType as WatchType] ?? []
+        )
+          .map((p) => p.providerId)
+          .includes(Number(providerId)),
       };
     });
 
@@ -98,9 +99,13 @@ export default function WatchList({
     <div className="relative flex flex-col gap-4 my-2">
       <Toolbar
         sort={{ value: sort, onSelect: (value) => setSort(value) }}
+        watchType={{
+          value: watchType,
+          onSelect: (value) => setWatchType(value),
+        }}
         watchProvider={{
-          value: watchProvider,
-          onSelect: (value) => setWatchProvider(value),
+          value: providerId,
+          onSelect: (value) => setProviderId(value),
         }}
         region={{
           value: region,
