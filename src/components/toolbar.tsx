@@ -1,7 +1,6 @@
 "use client";
 
 import * as ToolbarPrimitive from "@radix-ui/react-toolbar";
-import { FileIcon } from "lucide-react";
 import RegionCombobox from "@/components/combobox-region.tsx";
 import {
   Select,
@@ -10,7 +9,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select.tsx";
-import { Slider } from "@/components/ui/slider.tsx";
 
 const sortingOptions = [
   {
@@ -54,7 +52,6 @@ export default function Toolbar({
   sort,
   watchProvider,
   region,
-  slider,
 }: {
   sort: {
     value: string;
@@ -67,13 +64,6 @@ export default function Toolbar({
   region: {
     value: string;
     onSelect: (value: string) => void;
-  };
-  slider: {
-    value: number;
-    onChange: (value: number) => void;
-    min?: number;
-    max?: number;
-    className?: string;
   };
 }) {
   return (
@@ -104,36 +94,18 @@ export default function Toolbar({
 
       <ToolbarPrimitive.Separator className="my-2.5 h-px bg-border" />
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
-          <SelectTrigger className="w-full sm:w-[180px]">
-            <SelectValue placeholder="Theme" />
-          </SelectTrigger>
-          <SelectContent>
-            {sortingOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <div className="w-full sm:w-[180px] flex items-center gap-2">
-          <FileIcon size={36} />
-          <Slider
-            value={[slider.value]}
-            min={slider.min}
-            max={slider.max}
-            onValueChange={([value]) => slider.onChange(value)}
-          />
-          <div className="grid grid-cols-2 grid-rows-2 gap-0.5">
-            <FileIcon size={12} />
-            <FileIcon size={12} />
-            <FileIcon size={12} />
-            <FileIcon size={12} />
-          </div>
-        </div>
-      </div>
+      <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
+        <SelectTrigger className="w-full sm:w-[180px]">
+          <SelectValue placeholder="Theme" />
+        </SelectTrigger>
+        <SelectContent>
+          {sortingOptions.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </ToolbarPrimitive.Root>
   );
 }

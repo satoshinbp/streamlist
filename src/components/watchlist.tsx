@@ -44,7 +44,6 @@ export default function WatchList({
   const [sort, setSort] = useState("releaseDate.desc");
   const [watchProvider, setWatchProvider] = useState(`flatrate.${NETFLIX_ID}`);
   const [region, setRegion] = useState("JP");
-  const [width, setWidth] = useState(7);
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -107,15 +106,9 @@ export default function WatchList({
           value: region,
           onSelect: (value) => setRegion(value),
         }}
-        slider={{
-          value: width,
-          onChange: (value) => setWidth(value),
-          min: 1,
-          max: 12,
-        }}
       />
 
-      <div className={cn("grid", colNum(width), gap(width))}>
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-3">
         {sortedMovies.map((movie) => (
           <motion.div
             key={movie.id}
@@ -163,8 +156,7 @@ export default function WatchList({
               unoptimized
               disabled={dragging}
               className={cn(
-                rounded(width),
-                "w-full",
+                "w-full rounded-lg",
                 movie.provided && "border-red-500",
               )}
             />
@@ -188,54 +180,3 @@ export default function WatchList({
     </div>
   );
 }
-
-const colNum = (width: number) => {
-  switch (width) {
-    case 1:
-      return "grid-cols-1";
-    case 2:
-      return "grid-cols-2";
-    case 3:
-      return "grid-cols-3";
-    case 4:
-      return "grid-cols-4";
-    case 5:
-      return "grid-cols-5";
-    case 6:
-      return "grid-cols-6";
-    case 7:
-      return "grid-cols-7";
-    case 8:
-      return "grid-cols-8";
-    case 9:
-      return "grid-cols-9";
-    case 10:
-      return "grid-cols-10";
-    case 11:
-      return "grid-cols-11";
-    case 12:
-      return "grid-cols-12";
-    default:
-      return "grid-cols-6";
-  }
-};
-
-const gap = (width: number) => {
-  if (width > 10) return "gap-1";
-
-  if (width > 8) return "gap-2";
-
-  if (width > 6) return "gap-3";
-
-  return "gap-4";
-};
-
-const rounded = (width: number) => {
-  if (width > 10) return "rounded-sm";
-
-  if (width > 8) return "rounded-md";
-
-  if (width > 6) return "rounded-lg";
-
-  return "rounded-xl";
-};
