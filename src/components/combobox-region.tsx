@@ -75,12 +75,13 @@ export default function RegionCombobox({
         <Command>
           <CommandInput placeholder="Search region..." className="h-9" />
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandEmpty>No region found.</CommandEmpty>
             <CommandGroup>
               {options.map((region) => (
                 <CommandItem
                   key={region.value}
                   value={region.value}
+                  keywords={[region.label]}
                   onSelect={handleSelect}
                 >
                   {region.label}
