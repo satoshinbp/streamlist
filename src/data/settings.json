@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "providerId": 8,
+      "providerName": "Netflix",
+      "region": "JP"
+    },
+    {
+      "providerId": 8,
+      "providerName": "Netflix",
+      "region": "CA"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import ThemeToggleSwitch from "@/components/theme-toggle-switch.tsx";
 const navItems = [
   { href: "/", label: "Watchlist" },
   { href: "/search", label: "Search" },
+  { href: "/settings", label: "Settings" },
 ];
 
 export default function Nav() {
