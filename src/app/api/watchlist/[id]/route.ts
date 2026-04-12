@@ -1,7 +1,4 @@
-import { promises as fs } from "fs";
-import path from "path";
-
-const DB_PATH = path.join(process.cwd(), "src/data", "watchlist.json");
+import { getWatchlist, saveWatchlist } from "@/data/watchlist.ts";
 
 export async function POST(
   _: Request,
@@ -11,15 +8,13 @@ export async function POST(
   const id = Number(rawId);
 
   try {
-    const data = await fs.readFile(DB_PATH, "utf-8");
-    const watchlist = JSON.parse(data) as number[];
+    const watchlist = await getWatchlist();
 
     if (!watchlist.includes(id)) {
-      watchlist.push(id);
-      await fs.writeFile(DB_PATH, JSON.stringify(watchlist, null, 2));
+      await saveWatchlist([...watchlist, id]);
     }
 
-    return Response.json({ success: true, watchlist });
+    return Response.json({ success: true });
   } catch (error) {
     console.error(error);
 
@@ -38,15 +33,11 @@ export async function DELETE(
   const id = Number(rawId);
 
   try {
-    const data = await fs.readFile(DB_PATH, "utf-8");
-    let watchlist = JSON.parse(data) as number[];
+    const watchlist = await getWatchlist();
 
-    if (watchlist.includes(id)) {
-      watchlist = watchlist.filter((item) => item !== id);
-      await fs.writeFile(DB_PATH, JSON.stringify(watchlist, null, 2));
-    }
+    await saveWatchlist(watchlist.filter((item) => item !== id));
 
-    return Response.json({ success: true, watchlist });
+    return Response.json({ success: true });
   } catch (error) {
     console.error(error);
 

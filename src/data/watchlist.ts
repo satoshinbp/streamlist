@@ -12,3 +12,7 @@ export async function getWatchlist(): Promise<number[]> {
     return [];
   }
 }
+
+export async function saveWatchlist(ids: number[]): Promise<void> {
+  await fs.writeFile(DB_PATH, JSON.stringify(ids, null, 2));
+}
