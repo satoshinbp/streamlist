@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import * as ToolbarPrimitive from "@radix-ui/react-toolbar";
-import RegionCombobox from "@/components/combobox-region.tsx";
 import {
   Select,
   SelectContent,
@@ -10,7 +8,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select.tsx";
-import type { Provider } from "@/data/tmdb/types.type";
+import type { SubscribedProvider } from "@/data/settings.ts";
+
+const ALL_PROVIDERS = "all";
 
 const sortingOptions = [
   {
@@ -34,14 +34,13 @@ const sortingOptions = [
 const watchTypeOptions = [
   { label: "Streaming", value: "flatrate" },
   { label: "Rent", value: "rent" },
-  { label: "Buy", value: "buy" },
 ] as const;
 
 export default function Toolbar({
   sort,
   watchType,
-  watchProvider,
-  region,
+  filter,
+  subscriptions,
 }: {
   sort: {
     value: string;
@@ -51,32 +50,28 @@ export default function Toolbar({
     value: string;
     onSelect: (value: string) => void;
   };
-  watchProvider: {
+  filter: {
     value: string;
     onSelect: (value: string) => void;
   };
-  region: {
-    value: string;
-    onSelect: (value: string) => void;
-  };
+  subscriptions: SubscribedProvider[];
 }) {
-  const [providers, setProviders] = useState<Provider[]>([]);
-
-  useEffect(() => {
-    const fetchProviders = async () => {
-      const res = await fetch(
-        `/api/watch/providers/movie?watch_region=${region.value}`,
-      );
-      const data = (await res.json()) as { results: Provider[] };
-      setProviders(data.results);
-    };
-
-    void fetchProviders();
-  }, [region.value]);
-
   return (
     <ToolbarPrimitive.Root className="w-full min-w-max rounded-md bg-card border px-3 py-2">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
+          <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent>
+            {sortingOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
         <Select
           onValueChange={watchType.onSelect}
           defaultValue={watchType.value}
@@ -93,46 +88,25 @@ export default function Toolbar({
           </SelectContent>
         </Select>
 
-        <Select
-          onValueChange={watchProvider.onSelect}
-          defaultValue={watchProvider.value}
-        >
-          <SelectTrigger className="w-full sm:w-[200px]">
-            <SelectValue placeholder="Provider" />
-          </SelectTrigger>
-          <SelectContent>
-            {providers.map((provider) => (
-              <SelectItem
-                key={provider.providerId}
-                value={String(provider.providerId)}
-              >
-                {provider.providerName}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <RegionCombobox
-          defaultValue={region.value}
-          onChange={region.onSelect}
-          className="w-full sm:w-[180px]"
-        />
+        {watchType.value === "flatrate" && subscriptions.length > 0 && (
+          <Select onValueChange={filter.onSelect} defaultValue={filter.value}>
+            <SelectTrigger className="w-full sm:w-[200px]">
+              <SelectValue placeholder="Filter by provider" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_PROVIDERS}>All Subscriptions</SelectItem>
+              {subscriptions.map((sub) => (
+                <SelectItem
+                  key={`${sub.providerId}-${sub.region}`}
+                  value={`${sub.providerId}.${sub.region}`}
+                >
+                  {sub.providerName} ({sub.region})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       </div>
-
-      <ToolbarPrimitive.Separator className="my-2.5 h-px bg-border" />
-
-      <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
-        <SelectTrigger className="w-full sm:w-[180px]">
-          <SelectValue placeholder="Sort by" />
-        </SelectTrigger>
-        <SelectContent>
-          {sortingOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
     </ToolbarPrimitive.Root>
   );
 }

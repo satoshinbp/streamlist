@@ -9,10 +9,9 @@ import type { MovieLinkProps } from "@/components/movie-link.tsx";
 import MovieLink from "@/components/movie-link.tsx";
 import Toolbar from "@/components/toolbar.tsx";
 import { Button } from "@/components/ui/button.tsx";
+import type { SubscribedProvider } from "@/data/settings.ts";
 import type { Watch, WatchType } from "@/data/tmdb/types.type";
 import { cn } from "@/lib/utils.ts";
-
-const NETFLIX_ID = 8;
 
 const createAnimationValues = (id: number) => {
   const rng = seedrandom(id.toString());
@@ -28,12 +27,14 @@ const createAnimationValues = (id: number) => {
 
 export default function WatchList({
   data,
+  subscribedProviders,
 }: {
   data: (MovieLinkProps["movie"] & {
     releaseDate: string;
     popularity: number;
     providers: Record<string, Watch>;
   })[];
+  subscribedProviders: SubscribedProvider[];
 }) {
   const [movies, setMovies] = useState(
     data.map((movie) => ({
@@ -43,8 +44,7 @@ export default function WatchList({
   );
   const [sort, setSort] = useState("releaseDate.desc");
   const [watchType, setWatchType] = useState("flatrate");
-  const [providerId, setProviderId] = useState(String(NETFLIX_ID));
-  const [region, setRegion] = useState("JP");
+  const [filter, setFilter] = useState("all");
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -68,13 +68,39 @@ export default function WatchList({
       return 0;
     })
     .map((movie) => {
+      if (watchType === "rent") {
+        const regions = [
+          ...new Set(subscribedProviders.map((sub) => sub.region)),
+        ];
+
+        return {
+          ...movie,
+          provided: regions.some((region) => {
+            const rentProviders =
+              movie.providers[region.toLowerCase()]?.rent ?? [];
+
+            return rentProviders.length > 0;
+          }),
+        };
+      }
+
+      const activeProviders =
+        filter === "all"
+          ? subscribedProviders
+          : subscribedProviders.filter((sub) => {
+              return `${sub.providerId}.${sub.region}` === filter;
+            });
+
       return {
         ...movie,
-        provided: (
-          movie.providers[region.toLowerCase()]?.[watchType as WatchType] ?? []
-        )
-          .map((p) => p.providerId)
-          .includes(Number(providerId)),
+        provided: activeProviders.some((sub) => {
+          const regionProviders =
+            movie.providers[sub.region.toLowerCase()]?.[
+              watchType as WatchType
+            ] ?? [];
+
+          return regionProviders.some((p) => p.providerId === sub.providerId);
+        }),
       };
     });
 
@@ -103,14 +129,8 @@ export default function WatchList({
           value: watchType,
           onSelect: (value) => setWatchType(value),
         }}
-        watchProvider={{
-          value: providerId,
-          onSelect: (value) => setProviderId(value),
-        }}
-        region={{
-          value: region,
-          onSelect: (value) => setRegion(value),
-        }}
+        filter={{ value: filter, onSelect: (value) => setFilter(value) }}
+        subscriptions={subscribedProviders}
       />
 
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-3">
