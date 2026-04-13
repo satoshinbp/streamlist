@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils.ts";
 
 export interface MovieLinkProps extends MoviePosterProps {
   disabled?: boolean;
+  showDirectorInOverlay?: boolean;
   movie: {
     id: number;
     title: string;
@@ -20,6 +21,7 @@ export default function MovieLink({
   movie,
   draggable,
   disabled = false,
+  showDirectorInOverlay = true,
   className,
   ...props
 }: MovieLinkProps) {
@@ -55,13 +57,13 @@ export default function MovieLink({
         {hovered && (
           <div
             className={cn(
-              "absolute top-0 left-0 right-0 bottom-0 p-2",
+              "absolute top-0 left-0 right-0 bottom-0 p-2 overflow-hidden",
               "flex flex-col items-center justify-center text-center gap-1",
             )}
           >
             <span
               className={cn(
-                "font-bold leading-tight",
+                "font-bold leading-tight line-clamp-3",
                 !ref.current
                   ? "text-sm"
                   : ref.current.offsetWidth < 100
@@ -75,7 +77,7 @@ export default function MovieLink({
             >
               {movie.title}
             </span>
-            {movie.director && (
+            {showDirectorInOverlay && movie.director && (
               <span
                 className={cn(
                   "opacity-70 leading-tight",

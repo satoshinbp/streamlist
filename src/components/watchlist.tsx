@@ -42,6 +42,7 @@ function MovieCard({
   setOverButton,
   setDragging,
   onDelete,
+  showDirectorInOverlay = true,
 }: {
   movie: AnimatedMovie;
   dragging: boolean;
@@ -50,6 +51,7 @@ function MovieCard({
   setOverButton: (v: boolean) => void;
   setDragging: (v: boolean) => void;
   onDelete: (id: number) => void;
+  showDirectorInOverlay?: boolean;
 }) {
   return (
     <motion.div
@@ -86,6 +88,7 @@ function MovieCard({
         draggable={false}
         unoptimized
         disabled={dragging}
+        showDirectorInOverlay={showDirectorInOverlay}
         className={cn("w-full rounded-lg", movie.provided && "border-red-500")}
       />
     </motion.div>
@@ -204,7 +207,7 @@ export default function WatchList({
       />
 
       {groupBy === "director" ? (
-        <div className="space-y-5">
+        <div className="divide-y">
           {Object.entries(
             sortedMovies.reduce<Record<string, typeof sortedMovies>>(
               (acc, movie) => {
@@ -224,25 +227,27 @@ export default function WatchList({
               return a.localeCompare(b);
             })
             .map(([director, group]) => (
-              <section key={director} className="space-y-2">
-                <p className="text-sm font-semibold border-b pb-1.5">
+              <div key={director} className="flex items-center gap-3 py-2">
+                <p className="text-xs font-semibold w-28 sm:w-36 shrink-0 truncate">
                   {director}
                 </p>
-                <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 2xl:grid-cols-11 gap-3">
+                <div className="flex gap-2 overflow-x-auto">
                   {group.map((movie) => (
-                    <MovieCard
-                      key={movie.id}
-                      movie={movie}
-                      dragging={dragging}
-                      overButton={overButton}
-                      buttonRef={buttonRef}
-                      setOverButton={setOverButton}
-                      setDragging={setDragging}
-                      onDelete={handleDelete}
-                    />
+                    <div key={movie.id} className="w-14 shrink-0">
+                      <MovieCard
+                        movie={movie}
+                        dragging={dragging}
+                        overButton={overButton}
+                        buttonRef={buttonRef}
+                        setOverButton={setOverButton}
+                        setDragging={setDragging}
+                        onDelete={handleDelete}
+                        showDirectorInOverlay={false}
+                      />
+                    </div>
                   ))}
                 </div>
-              </section>
+              </div>
             ))}
         </div>
       ) : (
