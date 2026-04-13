@@ -17,7 +17,7 @@ Authentication: N/A
 ## Backend
 
 DB: JSON file
-Integrations: TMDB APIs
+Integrations: TMDB APIs (https://developer.themoviedb.org/docs/getting-started)
 
 ## Development Environment
 
@@ -34,7 +34,7 @@ movie-watchlist/
 │   │   ├── api/
 │   │   │   ├── watchlist/      # Watchlist CRUD
 │   │   │   ├── settings/       # Settings API
-│   │   │   └── watch/          # TMDB provider proxy
+│   │   │   └── providers/      # TMDB provider proxy
 │   │   ├── movies/             # Movie detail page
 │   │   ├── people/             # Person detail page
 │   │   ├── search/             # Search pages
@@ -63,3 +63,12 @@ pnpm run dev
 
 pnpm lint        # Run ESLint
 pnpm lint:fix    # Run ESLint with Auto Fix
+
+# TMDB API Integration Rules
+
+API reference: https://developer.themoviedb.org/docs/getting-started
+
+- All TMDB calls must go through `src/data/tmdb/` (fetcher abstraction). Never call TMDB directly from components or route handlers.
+- Server Components may import from `src/data/tmdb/` directly. Client Components must proxy through `/api/*` routes to keep `TMDB_ACCESS_TOKEN` server-side only.
+- Response field names are converted to camelCase by the fetcher. Use camelCase throughout the codebase (e.g. `providerId`, `providerName`, not `provider_id`).
+- Before adding a new TMDB endpoint, verify the exact request/response shape in the official docs and reflect it in the corresponding type in `src/data/tmdb/types.type.ts`.
