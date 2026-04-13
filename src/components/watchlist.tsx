@@ -25,6 +25,73 @@ const createAnimationValues = (id: number) => {
   };
 };
 
+type AnimatedMovie = MovieLinkProps["movie"] & {
+  releaseDate: string;
+  popularity: number;
+  providers: Record<string, Watch>;
+  director?: string;
+  animate: ReturnType<typeof createAnimationValues>;
+  provided?: boolean;
+};
+
+function MovieCard({
+  movie,
+  dragging,
+  overButton,
+  buttonRef,
+  setOverButton,
+  setDragging,
+  onDelete,
+}: {
+  movie: AnimatedMovie;
+  dragging: boolean;
+  overButton: boolean;
+  buttonRef: React.RefObject<HTMLButtonElement | null>;
+  setOverButton: (v: boolean) => void;
+  setDragging: (v: boolean) => void;
+  onDelete: (id: number) => void;
+}) {
+  return (
+    <motion.div
+      drag
+      dragSnapToOrigin
+      initial={{ y: -100, opacity: 0, scale: movie.animate.scale }}
+      animate={{ y: 0, opacity: 1, scale: 1 }}
+      transition={{
+        type: "spring",
+        stiffness: movie.animate.stiffness,
+        damping: movie.animate.damping,
+        bounce: movie.animate.bounce,
+        delay: movie.animate.delay,
+      }}
+      onDrag={({ clientX, clientY }: PointerEvent) => {
+        if (!buttonRef.current) return;
+
+        const buttonRect = buttonRef.current.getBoundingClientRect();
+        setOverButton(
+          clientX >= buttonRect.left &&
+            clientX <= buttonRect.right &&
+            clientY >= buttonRect.top &&
+            clientY <= buttonRect.bottom,
+        );
+      }}
+      onDragStart={() => setDragging(true)}
+      onDragEnd={() => {
+        if (overButton) onDelete(movie.id);
+        setDragging(false);
+      }}
+    >
+      <MovieLink
+        movie={movie}
+        draggable={false}
+        unoptimized
+        disabled={dragging}
+        className={cn("w-full rounded-lg", movie.provided && "border-red-500")}
+      />
+    </motion.div>
+  );
+}
+
 export default function WatchList({
   data,
   subscribedProviders,
@@ -46,6 +113,7 @@ export default function WatchList({
   const [sort, setSort] = useState("releaseDate.desc");
   const [watchType, setWatchType] = useState("flatrate");
   const [filter, setFilter] = useState("all");
+  const [groupBy, setGroupBy] = useState("none");
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -131,64 +199,68 @@ export default function WatchList({
           onSelect: (value) => setWatchType(value),
         }}
         filter={{ value: filter, onSelect: (value) => setFilter(value) }}
+        groupBy={{ value: groupBy, onSelect: (value) => setGroupBy(value) }}
         subscriptions={subscribedProviders}
       />
 
-      <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 2xl:grid-cols-11 gap-3">
-        {sortedMovies.map((movie) => (
-          <motion.div
-            key={movie.id}
-            drag
-            dragSnapToOrigin
-            initial={{
-              y: -100,
-              opacity: 0,
-              scale: movie.animate.scale,
-            }}
-            animate={{
-              y: 0,
-              opacity: 1,
-              scale: 1,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: movie.animate.stiffness,
-              damping: movie.animate.damping,
-              bounce: movie.animate.bounce,
-              delay: movie.animate.delay,
-            }}
-            onDrag={({ clientX, clientY }: PointerEvent) => {
-              if (!buttonRef.current) return;
+      {groupBy === "director" ? (
+        <div className="space-y-5">
+          {Object.entries(
+            sortedMovies.reduce<Record<string, typeof sortedMovies>>(
+              (acc, movie) => {
+                const key = movie.director ?? "Unknown";
+                (acc[key] ??= []).push(movie);
 
-              const buttonRect = buttonRef.current.getBoundingClientRect();
-              setOverButton(
-                clientX >= buttonRect.left &&
-                  clientX <= buttonRect.right &&
-                  clientY >= buttonRect.top &&
-                  clientY <= buttonRect.bottom,
-              );
-            }}
-            onDragStart={() => setDragging(true)}
-            onDragEnd={() => {
-              if (overButton) {
-                handleDelete(movie.id);
-              }
-              setDragging(false);
-            }}
-          >
-            <MovieLink
-              movie={{ ...movie, director: movie.director }}
-              draggable={false}
-              unoptimized
-              disabled={dragging}
-              className={cn(
-                "w-full rounded-lg",
-                movie.provided && "border-red-500",
-              )}
+                return acc;
+              },
+              {},
+            ),
+          )
+            .sort(([a], [b]) => {
+              if (a === "Unknown") return 1;
+
+              if (b === "Unknown") return -1;
+
+              return a.localeCompare(b);
+            })
+            .map(([director, group]) => (
+              <section key={director} className="space-y-2">
+                <p className="text-sm font-semibold border-b pb-1.5">
+                  {director}
+                </p>
+                <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 2xl:grid-cols-11 gap-3">
+                  {group.map((movie) => (
+                    <MovieCard
+                      key={movie.id}
+                      movie={movie}
+                      dragging={dragging}
+                      overButton={overButton}
+                      buttonRef={buttonRef}
+                      setOverButton={setOverButton}
+                      setDragging={setDragging}
+                      onDelete={handleDelete}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 2xl:grid-cols-11 gap-3">
+          {sortedMovies.map((movie) => (
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              dragging={dragging}
+              overButton={overButton}
+              buttonRef={buttonRef}
+              setOverButton={setOverButton}
+              setDragging={setDragging}
+              onDelete={handleDelete}
             />
-          </motion.div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       {dragging && (
         <Button
