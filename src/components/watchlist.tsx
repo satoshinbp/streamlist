@@ -134,7 +134,7 @@ export default function WatchList({
         subscriptions={subscribedProviders}
       />
 
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 gap-3">
+      <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 2xl:grid-cols-11 gap-3">
         {sortedMovies.map((movie) => (
           <motion.div
             key={movie.id}
