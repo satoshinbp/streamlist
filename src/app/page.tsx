@@ -8,12 +8,18 @@ export default async function Home() {
   const settings = await getSettings();
   const movies = await Promise.all(
     ids.map(async (id) => {
-      const details = await tmdb.movies.details(id);
-      const { results: providers } = await tmdb.movies.watchProviders(id);
+      const [details, { results: providers }, { crew }] = await Promise.all([
+        tmdb.movies.details(id),
+        tmdb.movies.watchProviders(id),
+        tmdb.movies.credits(id),
+      ]);
+
+      const director = crew.find((c) => c.job === "Director")?.name;
 
       return {
         ...details,
         providers,
+        director,
       };
     }),
   );

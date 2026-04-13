@@ -33,6 +33,7 @@ export default function WatchList({
     releaseDate: string;
     popularity: number;
     providers: Record<string, Watch>;
+    director?: string;
   })[];
   subscribedProviders: SubscribedProvider[];
 }) {
@@ -176,7 +177,7 @@ export default function WatchList({
             }}
           >
             <MovieLink
-              movie={movie}
+              movie={{ ...movie, director: movie.director }}
               draggable={false}
               unoptimized
               disabled={dragging}

@@ -9,7 +9,11 @@ import { cn } from "@/lib/utils.ts";
 
 export interface MovieLinkProps extends MoviePosterProps {
   disabled?: boolean;
-  movie: { id: number; title: string } & MoviePosterProps["movie"];
+  movie: {
+    id: number;
+    title: string;
+    director?: string;
+  } & MoviePosterProps["movie"];
 }
 
 export default function MovieLink({
@@ -52,19 +56,39 @@ export default function MovieLink({
           <div
             className={cn(
               "absolute top-0 left-0 right-0 bottom-0 p-2",
-              "flex items-center justify-center text-center font-bold",
-              !ref.current
-                ? "text-sm"
-                : ref.current.offsetWidth < 100
-                  ? "text-xs"
-                  : ref.current.offsetWidth < 140
-                    ? "text-sm"
-                    : ref.current.offsetWidth < 180
-                      ? "text-md"
-                      : "text-lg",
+              "flex flex-col items-center justify-center text-center gap-1",
             )}
           >
-            {movie.title}
+            <span
+              className={cn(
+                "font-bold leading-tight",
+                !ref.current
+                  ? "text-sm"
+                  : ref.current.offsetWidth < 100
+                    ? "text-xs"
+                    : ref.current.offsetWidth < 140
+                      ? "text-sm"
+                      : ref.current.offsetWidth < 180
+                        ? "text-md"
+                        : "text-lg",
+              )}
+            >
+              {movie.title}
+            </span>
+            {movie.director && (
+              <span
+                className={cn(
+                  "opacity-70 leading-tight",
+                  !ref.current
+                    ? "text-xs"
+                    : ref.current.offsetWidth < 140
+                      ? "text-[10px]"
+                      : "text-xs",
+                )}
+              >
+                {movie.director}
+              </span>
+            )}
           </div>
         )}
       </Link>
