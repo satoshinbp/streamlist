@@ -28,9 +28,7 @@ export default function SettingsForm({
 
   useEffect(() => {
     const fetchProviders = async () => {
-      const res = await fetch(
-        `/api/watch/providers/movie?watch_region=${region}`,
-      );
+      const res = await fetch(`/api/providers?region=${region}`);
       const data = (await res.json()) as { results: Provider[] };
       setAvailableProviders(data.results);
       setSelectedProvider("");

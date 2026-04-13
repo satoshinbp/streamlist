@@ -39,7 +39,7 @@ export default function RegionCombobox({
 
   useEffect(() => {
     const fetchRegions = async () => {
-      const res = await fetch("/api/watch/providers/regions", {
+      const res = await fetch("/api/providers/regions", {
         method: "GET",
       });
       const data = (await res.json()) as { results: Region[] };
