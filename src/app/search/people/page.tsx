@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import Profile from "@/components/profile.tsx";
+import { ImageIcon } from "lucide-react";
 import tmdb from "@/data/tmdb/index.ts";
 
 type Props = Readonly<{
@@ -16,29 +17,42 @@ export default async function SearchPage(props: Props) {
 
   const { results: people } = await tmdb.search.person({ query });
 
+  if (people.length === 0) {
+    return "There are no people that matched your query.";
+  }
+
   return (
-    <>
-      {people.length > 0
-        ? people.map((person) => (
-            <Link
-              href={`/people/${person.id}`}
-              className="flex items-center gap-4"
-              key={person.id}
-            >
-              <Profile person={person} className="size-12" />
-              <div>
-                <h4>{person.name}</h4>
-                <p>
-                  {person.knownForDepartment}
-                  {" / "}
-                  <span className="text-subtitle">
-                    {person.knownFor.map((movie) => movie.title).join(", ")}
-                  </span>
-                </p>
+    <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 2xl:grid-cols-11 gap-3 mt-3">
+      {people.map((person) => (
+        <Link
+          key={person.id}
+          href={`/people/${person.id}`}
+          className="group space-y-1.5"
+        >
+          <div className="relative aspect-2/3 rounded-lg overflow-hidden bg-muted border">
+            {person.profilePath ? (
+              <Image
+                src={`https://image.tmdb.org/t/p/w500/${person.profilePath}`}
+                alt={`Photo of ${person.name}`}
+                fill
+                className="object-cover transition-opacity group-hover:opacity-80"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <ImageIcon className="size-8 text-muted-foreground" />
               </div>
-            </Link>
-          ))
-        : "There are no movies that matched your query."}
-    </>
+            )}
+          </div>
+          <div>
+            <p className="text-sm font-medium leading-tight truncate">
+              {person.name}
+            </p>
+            <p className="text-xs text-muted-foreground truncate">
+              {person.knownForDepartment}
+            </p>
+          </div>
+        </Link>
+      ))}
+    </div>
   );
 }
