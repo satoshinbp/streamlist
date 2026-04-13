@@ -1,6 +1,7 @@
+import Image from "next/image";
+import { CalendarIcon, MapPinIcon } from "lucide-react";
 import type { MovieLinkProps } from "@/components/movie-link.tsx";
 import MovieLink from "@/components/movie-link.tsx";
-import Profile from "@/components/profile.tsx";
 import tmdb from "@/data/tmdb/index.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -14,62 +15,104 @@ function Credits({
     releaseDate: string;
   })[];
 }) {
+  const filtered = movies
+    .filter((m) => m.popularity > 3)
+    .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
+
+  if (filtered.length === 0) return null;
+
   return (
-    <div>
-      <h2 className="my-2">{title}</h2>
-      <div className="grid grid-cols-2 gap-1 sm:grid-cols-4 md:grid-cols-6">
-        {movies
-          .filter((m) => m.popularity > 3)
-          .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate))
-          .map((m) => (
-            <MovieLink key={m.id} movie={m} draggable={false} />
-          ))}
+    <section className="space-y-3">
+      <h2>{title}</h2>
+      <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 2xl:grid-cols-11 gap-2">
+        {filtered.map((m) => (
+          <MovieLink key={m.id} movie={m} draggable={false} />
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-export default async function MoviePage({
+export default async function PersonPage({
   params,
 }: {
   params: Promise<{ personId: string }>;
 }) {
   const { personId } = await params;
-  const person = await tmdb.people.details(personId);
-  const movieCredits = await tmdb.people.movieCredits(personId);
+  const [person, movieCredits] = await Promise.all([
+    tmdb.people.details(personId),
+    tmdb.people.movieCredits(personId),
+  ]);
+
+  const isActor = person.knownForDepartment === "Acting";
 
   return (
-    <div className="space-y-2">
-      <div className="flex flex-col items-center gap-1 sm:flex-row sm:justify-between sm:gap-2">
-        <div className="flex flex-col items-center gap-1 sm:flex-row sm:justify-between sm:gap-2">
-          <Profile person={person} className="size-24" />
-          <div className="text-center sm:text-left">
-            <h1>{person.name}</h1>
-            <p className="text-subtitle">{person.knownForDepartment}</p>
+    <div className="space-y-8">
+      {/* Hero */}
+      <div className="flex gap-6 items-start">
+        <div className="relative w-28 sm:w-40 md:w-48 shrink-0 aspect-2/3 rounded-xl overflow-hidden border bg-muted shadow-md">
+          {person.profilePath ? (
+            <Image
+              src={`https://image.tmdb.org/t/p/w500/${person.profilePath}`}
+              alt={`Photo of ${person.name}`}
+              fill
+              className="object-cover"
+              priority
+            />
+          ) : null}
+        </div>
+
+        <div className="flex-1 space-y-3 pt-1">
+          <div>
+            <h1 className="leading-tight">{person.name}</h1>
+            <span className="inline-block mt-1 rounded-full bg-muted border px-2.5 py-0.5 text-xs font-medium">
+              {person.knownForDepartment}
+            </span>
           </div>
-        </div>
 
-        <div className="text-center sm:text-right">
-          <p>{person.placeOfBirth}</p>
-          <p>{person.birthday}</p>
+          <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+            {person.birthday && (
+              <span className="flex items-center gap-1.5">
+                <CalendarIcon className="size-3.5 shrink-0" />
+                {person.birthday}
+                {person.deathday && ` – ${person.deathday}`}
+              </span>
+            )}
+            {person.placeOfBirth && (
+              <span className="flex items-center gap-1.5">
+                <MapPinIcon className="size-3.5 shrink-0" />
+                {person.placeOfBirth}
+              </span>
+            )}
+          </div>
+
+          {person.biography && (
+            <p className="text-sm leading-relaxed line-clamp-6 text-muted-foreground hidden sm:block">
+              {person.biography}
+            </p>
+          )}
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4">
-        <p className="flex-3">{person.biography}</p>
-      </div>
+      {/* Biography (mobile) */}
+      {person.biography && (
+        <p className="text-sm leading-relaxed text-muted-foreground sm:hidden">
+          {person.biography}
+        </p>
+      )}
 
+      {/* Credits */}
       <div
         className={cn(
-          "flex flex-col",
-          person.knownForDepartment === "Acting" && "flex-col-reverse",
+          "space-y-8",
+          isActor && "flex flex-col-reverse gap-8 space-y-0",
         )}
       >
         <Credits
-          title="Directed Movies"
+          title="Directed"
           movies={movieCredits.crew.filter((m) => m.job === "Director")}
         />
-        <Credits title="Casted Movies" movies={movieCredits.cast} />
+        <Credits title="Acting" movies={movieCredits.cast} />
       </div>
     </div>
   );
