@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { ClockIcon, StarIcon } from "lucide-react";
+import CastGrid from "@/components/cast-grid.tsx";
 import MoviePoster from "@/components/movie-poster.tsx";
 import Profile from "@/components/profile.tsx";
 import WatchlistButton from "@/components/watchlist-button.tsx";
 import tmdb from "@/data/tmdb/index.ts";
 import { getWatchlist } from "@/data/watchlist.ts";
-import { cn } from "@/lib/utils.ts";
 
 export default async function MoviePage({
   params,
@@ -134,26 +134,7 @@ export default async function MoviePage({
       {credits.cast.length > 0 && (
         <section className="space-y-3">
           <h2>Cast</h2>
-          <div
-            className={cn(
-              "grid gap-2",
-              "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
-            )}
-          >
-            {credits.cast.map((person) => (
-              <div key={person.id} className="flex items-center gap-3">
-                <Profile person={person} className="size-10 shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium leading-tight truncate">
-                    {person.name}
-                  </p>
-                  <p className="text-xs text-muted-foreground leading-tight truncate">
-                    {person.character}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <CastGrid cast={credits.cast} />
         </section>
       )}
     </div>
