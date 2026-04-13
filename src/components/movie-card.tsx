@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Minus, Plus } from "lucide-react";
+import { BookmarkCheckIcon, BookmarkIcon } from "lucide-react";
 import { toast } from "sonner";
 import MoviePoster from "@/components/movie-poster.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -88,7 +88,7 @@ export default function MovieSummaryCard({ movie }: MovieSummaryCardProps) {
                 onClick={removeFromWatchlist}
                 title="Remove from Watchlist"
               >
-                <Minus />
+                <BookmarkCheckIcon />
               </Button>
             ) : (
               <Button
@@ -97,7 +97,7 @@ export default function MovieSummaryCard({ movie }: MovieSummaryCardProps) {
                 onClick={addToWatchlist}
                 title="Add to Watchlist"
               >
-                <Plus />
+                <BookmarkIcon />
               </Button>
             )}
           </CardAction>
