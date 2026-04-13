@@ -6,18 +6,18 @@ import Link from "next/link";
 import { ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
 
-interface CastMember {
+interface Person {
   id: number;
   name: string;
-  character: string;
+  character?: string;
   profilePath: string;
 }
 
 const INITIAL_COUNT = 16;
 
-export default function CastGrid({ cast }: { cast: CastMember[] }) {
+export default function PeopleGrid({ people }: { people: Person[] }) {
   const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? cast : cast.slice(0, INITIAL_COUNT);
+  const visible = expanded ? people : people.slice(0, INITIAL_COUNT);
 
   return (
     <div className="space-y-3">
@@ -46,22 +46,24 @@ export default function CastGrid({ cast }: { cast: CastMember[] }) {
               <p className="text-xs font-medium leading-tight truncate">
                 {person.name}
               </p>
-              <p className="text-[10px] text-muted-foreground leading-tight truncate">
-                {person.character}
-              </p>
+              {person.character && (
+                <p className="text-[10px] text-muted-foreground leading-tight truncate">
+                  {person.character}
+                </p>
+              )}
             </div>
           </Link>
         ))}
       </div>
 
-      {cast.length > INITIAL_COUNT && (
+      {people.length > INITIAL_COUNT && (
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setExpanded((prev) => !prev)}
           className="w-full"
         >
-          {expanded ? "Show less" : `Show all ${cast.length} cast members`}
+          {expanded ? "Show less" : `Show all ${people.length} people members`}
         </Button>
       )}
     </div>
