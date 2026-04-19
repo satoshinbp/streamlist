@@ -212,7 +212,7 @@ export default function WatchList({
       />
 
       {groupBy === "director" ? (
-        <div className="divide-y">
+        <div className="flex flex-col gap-1">
           {Object.entries(
             sortedMovies.reduce<Record<string, typeof sortedMovies>>(
               (acc, movie) => {
@@ -235,12 +235,23 @@ export default function WatchList({
 
               return a.localeCompare(b);
             })
-            .map(([director, group]) => (
-              <div key={director} className="flex items-center gap-3 py-2">
-                <p className="text-xs font-semibold w-28 sm:w-36 shrink-0 truncate">
-                  {director}
-                </p>
-                <div className="flex gap-2 overflow-x-auto">
+            .map(([director, group], index) => (
+              <div
+                key={director}
+                className="rounded-lg px-3 py-2.5 hover:bg-muted/40 transition-colors"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  {groupSort === "count.desc" && (
+                    <span className="text-[10px] font-mono text-muted-foreground w-4 text-right shrink-0">
+                      {index + 1}
+                    </span>
+                  )}
+                  <p className="text-sm font-semibold truncate">{director}</p>
+                  <span className="text-[10px] font-medium text-muted-foreground bg-muted rounded-full px-2 py-0.5 shrink-0">
+                    {group.length}
+                  </span>
+                </div>
+                <div className="flex gap-2 overflow-x-auto pb-1">
                   {group.map((movie) => (
                     <div key={movie.id} className="w-14 shrink-0">
                       <MovieCard

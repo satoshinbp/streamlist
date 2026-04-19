@@ -26,8 +26,11 @@ export default async function Home() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-baseline gap-3">
         <h1>Watchlist</h1>
+        <span className="text-muted-foreground text-sm">
+          {movies.length} films
+        </span>
       </div>
       <Watchlist data={movies} subscribedProviders={settings.providers} />
     </div>

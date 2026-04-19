@@ -1,12 +1,7 @@
 "use client";
 
-import * as ToolbarPrimitive from "@radix-ui/react-toolbar";
-import {
-  ArrowUpDownIcon,
-  LayersIcon,
-  SlidersHorizontalIcon,
-  TvIcon,
-} from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
+import { Button } from "@/components/ui/button.tsx";
 import {
   Select,
   SelectContent,
@@ -15,31 +10,13 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx";
 import type { SubscribedProvider } from "@/data/settings.ts";
+import { cn } from "@/lib/utils.ts";
 
 const ALL_PROVIDERS = "all";
 
-const sortingOptions = [
-  {
-    label: "Release Date (desc)",
-    value: "releaseDate.desc",
-  },
-  {
-    label: "Release Date (asc)",
-    value: "releaseDate.asc",
-  },
-  {
-    label: "Popularity (desc)",
-    value: "popularity.desc",
-  },
-  {
-    label: "Popularity (asc)",
-    value: "popularity.asc",
-  },
-] as const;
-
-const watchTypeOptions = [
-  { label: "Streaming", value: "flatrate" },
-  { label: "Rent", value: "rent" },
+const sortFieldOptions = [
+  { label: "Release Date", value: "releaseDate" },
+  { label: "Popularity", value: "popularity" },
 ] as const;
 
 const groupByOptions = [
@@ -47,10 +24,48 @@ const groupByOptions = [
   { label: "Director", value: "director" },
 ] as const;
 
-const groupSortOptions = [
-  { label: "Alphabetical", value: "name.asc" },
-  { label: "Most movies", value: "count.desc" },
-] as const;
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+      {children}
+    </span>
+  );
+}
+
+function ToggleGroup({
+  options,
+  value,
+  onChange,
+}: {
+  options: { label: string; value: string }[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div className="flex rounded-md border overflow-hidden">
+      {options.map((opt, i) => (
+        <button
+          key={opt.value}
+          type="button"
+          onClick={() => onChange(opt.value)}
+          className={cn(
+            "px-3 h-9 text-xs font-medium transition-colors",
+            i > 0 && "border-l",
+            value === opt.value
+              ? "bg-primary text-primary-foreground"
+              : "hover:bg-muted",
+          )}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Divider() {
+  return <div className="hidden sm:block h-9 w-px bg-border self-end" />;
+}
 
 export default function Toolbar({
   sort,
@@ -82,53 +97,76 @@ export default function Toolbar({
   };
   subscriptions: SubscribedProvider[];
 }) {
+  const [sortField, sortDir] = sort.value.split(".");
+
+  const handleSortFieldChange = (field: string) => {
+    sort.onSelect(`${field}.${sortDir}`);
+  };
+
+  const handleSortDirToggle = () => {
+    sort.onSelect(`${sortField}.${sortDir === "desc" ? "asc" : "desc"}`);
+  };
+
   return (
-    <ToolbarPrimitive.Root className="w-full rounded-md bg-card border px-3 py-2">
-      <div className="flex flex-wrap gap-2 items-center">
+    <div className="w-full rounded-xl bg-card border px-4 py-3">
+      <div className="flex flex-wrap gap-x-5 gap-y-3 items-end">
         {/* Sort */}
-        <div className="flex items-center gap-1.5">
-          <ArrowUpDownIcon className="size-3.5 text-muted-foreground shrink-0" />
-          <Select onValueChange={sort.onSelect} defaultValue={sort.value}>
-            <SelectTrigger className="w-full sm:w-[180px]">
-              <SelectValue placeholder="Sort by" />
-            </SelectTrigger>
-            <SelectContent>
-              {sortingOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="flex flex-col gap-1.5">
+          <SectionLabel>Sort</SectionLabel>
+          <div className="flex items-center gap-1.5">
+            <Select onValueChange={handleSortFieldChange} value={sortField}>
+              <SelectTrigger className="w-[145px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {sortFieldOptions.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={handleSortDirToggle}
+              title={
+                sortDir === "desc"
+                  ? "Descending — click to switch"
+                  : "Ascending — click to switch"
+              }
+            >
+              {sortDir === "desc" ? (
+                <ArrowDownIcon className="size-4" />
+              ) : (
+                <ArrowUpIcon className="size-4" />
+              )}
+            </Button>
+          </div>
         </div>
 
+        <Divider />
+
         {/* Watch type */}
-        <div className="flex items-center gap-1.5">
-          <TvIcon className="size-3.5 text-muted-foreground shrink-0" />
-          <Select
-            onValueChange={watchType.onSelect}
-            defaultValue={watchType.value}
-          >
-            <SelectTrigger className="w-full sm:w-[140px]">
-              <SelectValue placeholder="Watch type" />
-            </SelectTrigger>
-            <SelectContent>
-              {watchTypeOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="flex flex-col gap-1.5">
+          <SectionLabel>Watch type</SectionLabel>
+          <ToggleGroup
+            options={[
+              { label: "Streaming", value: "flatrate" },
+              { label: "Rent", value: "rent" },
+            ]}
+            value={watchType.value}
+            onChange={watchType.onSelect}
+          />
         </div>
 
         {/* Provider filter */}
         {watchType.value === "flatrate" && subscriptions.length > 0 && (
-          <div className="flex items-center gap-1.5">
-            <SlidersHorizontalIcon className="size-3.5 text-muted-foreground shrink-0" />
-            <Select onValueChange={filter.onSelect} defaultValue={filter.value}>
-              <SelectTrigger className="w-full sm:w-[200px]">
-                <SelectValue placeholder="Filter by provider" />
+          <div className="flex flex-col gap-1.5">
+            <SectionLabel>Provider</SectionLabel>
+            <Select onValueChange={filter.onSelect} value={filter.value}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="All subscriptions" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_PROVIDERS}>All Subscriptions</SelectItem>
@@ -145,45 +183,40 @@ export default function Toolbar({
           </div>
         )}
 
-        {/* Separator */}
-        <div className="hidden sm:block w-px self-stretch bg-border mx-0.5" />
+        <Divider />
 
         {/* Group by */}
-        <div className="flex items-center gap-1.5">
-          <LayersIcon className="size-3.5 text-muted-foreground shrink-0" />
-          <Select onValueChange={groupBy.onSelect} defaultValue={groupBy.value}>
-            <SelectTrigger className="w-full sm:w-[150px]">
-              <SelectValue placeholder="Group by" />
+        <div className="flex flex-col gap-1.5">
+          <SectionLabel>Group by</SectionLabel>
+          <Select onValueChange={groupBy.onSelect} value={groupBy.value}>
+            <SelectTrigger className="w-[140px]">
+              <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {groupByOptions.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
+              {groupByOptions.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
 
-        {/* Group sort — visible only when grouped */}
+        {/* Group sort */}
         {groupBy.value !== "none" && (
-          <div className="flex items-center gap-1.5">
-            <ArrowUpDownIcon className="size-3.5 text-muted-foreground shrink-0" />
-            <Select onValueChange={groupSort.onSelect} value={groupSort.value}>
-              <SelectTrigger className="w-full sm:w-[160px]">
-                <SelectValue placeholder="Sort groups by" />
-              </SelectTrigger>
-              <SelectContent>
-                {groupSortOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <div className="flex flex-col gap-1.5">
+            <SectionLabel>Sort groups</SectionLabel>
+            <ToggleGroup
+              options={[
+                { label: "A–Z", value: "name.asc" },
+                { label: "Most", value: "count.desc" },
+              ]}
+              value={groupSort.value}
+              onChange={groupSort.onSelect}
+            />
           </div>
         )}
       </div>
-    </ToolbarPrimitive.Root>
+    </div>
   );
 }
