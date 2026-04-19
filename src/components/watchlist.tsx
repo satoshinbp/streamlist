@@ -117,6 +117,7 @@ export default function WatchList({
   const [watchType, setWatchType] = useState("flatrate");
   const [filter, setFilter] = useState("all");
   const [groupBy, setGroupBy] = useState("none");
+  const [groupSort, setGroupSort] = useState("name.asc");
   const [dragging, setDragging] = useState(false);
   const [overButton, setOverButton] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -203,6 +204,10 @@ export default function WatchList({
         }}
         filter={{ value: filter, onSelect: (value) => setFilter(value) }}
         groupBy={{ value: groupBy, onSelect: (value) => setGroupBy(value) }}
+        groupSort={{
+          value: groupSort,
+          onSelect: (value) => setGroupSort(value),
+        }}
         subscriptions={subscribedProviders}
       />
 
@@ -219,10 +224,14 @@ export default function WatchList({
               {},
             ),
           )
-            .sort(([a], [b]) => {
+            .sort(([a, aGroup], [b, bGroup]) => {
               if (a === "Unknown") return 1;
 
               if (b === "Unknown") return -1;
+
+              if (groupSort === "count.desc") {
+                return bGroup.length - aGroup.length;
+              }
 
               return a.localeCompare(b);
             })

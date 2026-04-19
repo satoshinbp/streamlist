@@ -47,11 +47,17 @@ const groupByOptions = [
   { label: "Director", value: "director" },
 ] as const;
 
+const groupSortOptions = [
+  { label: "Alphabetical", value: "name.asc" },
+  { label: "Most movies", value: "count.desc" },
+] as const;
+
 export default function Toolbar({
   sort,
   watchType,
   filter,
   groupBy,
+  groupSort,
   subscriptions,
 }: {
   sort: {
@@ -67,6 +73,10 @@ export default function Toolbar({
     onSelect: (value: string) => void;
   };
   groupBy: {
+    value: string;
+    onSelect: (value: string) => void;
+  };
+  groupSort: {
     value: string;
     onSelect: (value: string) => void;
   };
@@ -154,6 +164,25 @@ export default function Toolbar({
             </SelectContent>
           </Select>
         </div>
+
+        {/* Group sort — visible only when grouped */}
+        {groupBy.value !== "none" && (
+          <div className="flex items-center gap-1.5">
+            <ArrowUpDownIcon className="size-3.5 text-muted-foreground shrink-0" />
+            <Select onValueChange={groupSort.onSelect} value={groupSort.value}>
+              <SelectTrigger className="w-full sm:w-[160px]">
+                <SelectValue placeholder="Sort groups by" />
+              </SelectTrigger>
+              <SelectContent>
+                {groupSortOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
       </div>
     </ToolbarPrimitive.Root>
   );
