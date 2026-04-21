@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ClockIcon, StarIcon } from "lucide-react";
 import MoviePoster from "@/components/movie-poster.tsx";
 import PeopleGrid from "@/components/people-grid.tsx";
@@ -130,10 +131,14 @@ function DirectorsSection({
       <h2>{directors.length > 1 ? "Directors" : "Director"}</h2>
       <div className="flex flex-wrap gap-4">
         {directors.map((person) => (
-          <div key={person.id} className="flex items-center gap-2">
+          <Link
+            key={person.id}
+            href={`/people/${person.id}`}
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+          >
             <Profile person={person} className="size-10" />
             <span className="text-sm font-medium">{person.name}</span>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
@@ -150,10 +155,14 @@ function ScreenplaySection({
       <h2>Screenplay</h2>
       <div className="flex flex-wrap gap-4">
         {screenplays.map((person) => (
-          <div key={person.id} className="flex items-center gap-2">
+          <Link
+            key={person.id}
+            href={`/people/${person.id}`}
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+          >
             <Profile person={person} className="size-10" />
             <span className="text-sm font-medium">{person.name}</span>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
