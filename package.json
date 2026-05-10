@@ -47,6 +47,7 @@
     "@next/eslint-plugin-next": "^15.4.1",
     "@stylistic/eslint-plugin": "^5.2.2",
     "@tailwindcss/postcss": "^4",
+    "@types/eslint-plugin-jsx-a11y": "~6.10.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
